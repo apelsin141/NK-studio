@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NK.STUDIO — Центр антигравийной защиты, полировки и шумоизоляции в Краснодаре</title>
+    <meta name="description" content="NK.STUDIO Краснодар, ул. Кропоткина, 50. Профильные отделы: защита полиуретаном PPF, восстановительная полировка и керамика 9H, шумоизоляция салона и удаление вмятин PDR. Связь в MAX: +7 (995) 227-81-87, +7 (993) 307-29-33.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Unbounded, Manrope & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Manrope', 'system-ui', 'sans-serif'],
+                        display: ['Unbounded', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        carbon: {
+                            950: '#060709',
+                            900: '#0A0B0E',
+                            850: '#0D0E13',
+                            800: '#111318',
+                            750: '#161922',
+                            700: '#1D212B',
+                        },
+                        champagne: {
+                            300: '#E8D0A1',
+                            400: '#D8B87D',
+                            500: '#C8A464',
+                            600: '#A58347',
+                        },
+                        slateui: {
+                            50: '#F3F4F6',
+                            200: '#D1D5DB',
+                            400: '#8E95A2',
+                            500: '#646B78',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #0A0B0E;
+            --bg-panel: #111318;
+            --bg-elevated: #161922;
+            --border-hairline: rgba(255, 255, 255, 0.08);
+            --accent-gold: #C8A464;
+        }
+
+        html {
+            background-color: var(--bg-primary);
+            color: #F3F4F6;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: #F3F4F6;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hairline {
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .hairline-gold {
+            border-color: rgba(200, 164, 100, 0.35);
+        }
+
+        .blueprint-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .glass-header {
+            background: rgba(9, 10, 13, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Строгая многостраничная изоляция отделов */
+        .dept-page {
+            display: none;
+        }
+        .dept-page.active {
+            display: block;
+            animation: deptEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes deptEnter {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Градиентный фоллбэк на случай недоступности внешнего фото */
+        .img-fallback-bg {
+            background: linear-gradient(135deg, #161921 0%, #0D0E13 55%, #1A1712 100%);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 xl:pb-0 selection:bg-champagne-500 selection:text-carbon-950">
+
+    <!-- =================================================================== -->
+    <!-- ПОСТОЯННАЯ КОРПОРАТИВНАЯ ШАПКА СТУДИИ                               -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-40 glass-header border-b hairline">
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+
+            <!-- Левый блок: Чистый типографический логотип без иконки -->
+            <a href="#home" onclick="navigateTo('home'); return false;" class="group shrink-0">
+                <div class="font-display font-bold text-base sm:text-lg tracking-[0.06em] text-slateui-50 uppercase group-hover:text-champagne-400 transition-colors">
+                    NK<span class="text-champagne-500">.</span>STUDIO
+                </div>
+                <div class="font-mono text-[10px] tracking-[0.12em] text-slateui-400 uppercase mt-0.5">
+                    Центр антигравийной защиты и детейлинга • Краснодар
+                </div>
+            </a>
+
+            <!-- Центр: Навигация по 6 изолированным отделам (Desktop) -->
+            <nav class="hidden xl:flex items-center bg-carbon-800 p-1 rounded-lg border hairline" aria-label="Отделы студии">
+                <button type="button" onclick="navigateTo('home')" data-dept="home" class="dept-nav-btn px-3.5 py-2 rounded-md text-xs font-bold bg-champagne-500 text-carbon-950 transition-all">
+                    Главная
+                </button>
+                <button type="button" onclick="navigateTo('ppf')" data-dept="ppf" class="dept-nav-btn px-3.5 py-2 rounded-md text-xs font-bold text-slateui-400 hover:text-slateui-50 transition-all">
+                    Отдел PPF
+                </button>
+                <button type="button" onclick="navigateTo('detailing')" data-dept="detailing" class="dept-nav-btn px-3.5 py-2 rounded-md text-xs font-bold text-slateui-400 hover:text-slateui-50 transition-all">
+                    Детейлинг
+                </button>
+                <button type="button" onclick="navigateTo('acoustic')" data-dept="acoustic" class="dept-nav-btn px-3.5 py-2 rounded-md text-xs font-bold text-slateui-400 hover:text-slateui-50 transition-all">
+                    Шумоизоляция &amp; PDR
+                </button>
+                <button type="button" onclick="navigateTo('cases')" data-dept="cases" class="dept-nav-btn px-3.5 py-2 rounded-md text-xs font-bold text-slateui-400 hover:text-slateui-50 transition-all">
+                    Проекты
+                </button>
+                <button type="button" onclick="navigateTo('calculator')" data-dept="calculator" class="dept-nav-btn px-3.5 py-2 rounded-md text-xs font-bold text-slateui-400 hover:text-slateui-50 transition-all">
+                    Калькулятор
+                </button>
+            </nav>
+
+            <!-- Правый блок: Глобальный селектор класса кузова + Кнопка «Расчёт цены» -->
+            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <!-- Глобальный селектор класса авто -->
+                <div class="hidden md:flex items-center bg-carbon-800 border hairline rounded-lg p-1" role="group" aria-label="Класс автомобиля">
+                    <button type="button" onclick="setCarClass(1.0)" data-cls="1" class="cls-pill px-2.5 py-1.5 rounded font-mono text-[11px] font-semibold bg-carbon-700 text-champagne-400 border hairline-gold tabular-nums transition-all">
+                        Седан ×1.0
+                    </button>
+                    <button type="button" onclick="setCarClass(1.2)" data-cls="1.2" class="cls-pill px-2.5 py-1.5 rounded font-mono text-[11px] font-semibold text-slateui-400 hover:text-slateui-50 tabular-nums transition-all">
+                        Кроссовер ×1.2
+                    </button>
+                    <button type="button" onclick="setCarClass(1.4)" data-cls="1.4" class="cls-pill px-2.5 py-1.5 rounded font-mono text-[11px] font-semibold text-slateui-400 hover:text-slateui-50 tabular-nums transition-all">
+                        Внедорожник ×1.4
+                    </button>
+                </div>
+
+                <!-- Триггер панели «Расчёт цены» -->
+                <button type="button" onclick="toggleDrawer(true)" class="flex items-center gap-2 bg-carbon-750 hover:bg-champagne-500 text-slateui-50 hover:text-carbon-950 border hairline-gold px-3.5 py-2.5 rounded-lg font-bold text-xs transition-all">
+                    <span>Расчёт цены</span>
+                    <span id="hdr-count" class="font-mono bg-champagne-500 text-carbon-950 text-[11px] font-bold px-1.5 py-0.5 rounded tabular-nums">1</span>
+                    <span id="hdr-sum" class="hidden sm:inline font-mono text-[11px] font-semibold tabular-nums">65 000 ₽</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Компактная полоса выбора класса авто на мобильных экранах -->
+        <div class="md:hidden border-t hairline bg-carbon-850 px-4 py-2 flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] text-slateui-400 uppercase shrink-0">Класс авто:</span>
+            <div class="grid grid-cols-3 gap-1.5 flex-grow max-w-xs">
+                <button type="button" onclick="setCarClass(1.0)" data-cls="1" class="cls-pill py-1 px-1.5 rounded font-mono text-[10px] font-semibold bg-carbon-700 text-champagne-400 border hairline-gold tabular-nums text-center">
+                    Седан ×1.0
+                </button>
+                <button type="button" onclick="setCarClass(1.2)" data-cls="1.2" class="cls-pill py-1 px-1.5 rounded font-mono text-[10px] font-semibold text-slateui-400 tabular-nums text-center">
+                    SUV ×1.2
+                </button>
+                <button type="button" onclick="setCarClass(1.4)" data-cls="1.4" class="cls-pill py-1 px-1.5 rounded font-mono text-[10px] font-semibold text-slateui-400 tabular-nums text-center">
+                    4×4 ×1.4
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- ОСНОВНАЯ ОБЛАСТЬ: ОТОБРАЖАЕТСЯ ТОЛЬКО ОДИН АКТИВНЫЙ ОТДЕЛ           -->
+    <!-- =================================================================== -->
+    <main class="flex-grow">
+
+        <!-- =============================================================== -->
+        <!-- ОТДЕЛ 0: ГЛАВНАЯ — ЦЕНТР КОМПЕТЕНЦИЙ (#home)                    -->
+        <!-- =============================================================== -->
+        <section id="page-home" class="dept-page active">
+            <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+                <!-- Компактный архитектурный Hero с фото студии и 3 метриками -->
+                <div class="relative rounded-xl overflow-hidden border hairline bg-carbon-800 img-fallback-bg">
+                    <img
+                        src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1600&q=80"
+                        alt="NK.STUDIO — Центр инженерной защиты и детейлинга в Краснодаре"
+                        class="absolute inset-0 w-full h-full object-cover object-center opacity-40"
+                        onerror="this.style.display='none'"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-r from-carbon-900 via-carbon-900/92 to-carbon-900/65"></div>
+
+                    <div class="relative p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded bg-carbon-850/90 border hairline font-mono text-[11px] tracking-wider text-champagne-400 uppercase">
+                                <span class="w-1.5 h-1.5 rounded-full bg-champagne-500"></span>
+                                <span>УЛ. КРОПОТКИНА, 50 • ПРИЁМ АВТО ПО ЗАПИСИ</span>
+                            </div>
+
+                            <h1 class="font-display font-bold text-2xl sm:text-4xl lg:text-[42px] text-slateui-50 leading-[1.15] tracking-tight">
+                                Инженерная защита и эстетика кузова
+                            </h1>
+
+                            <p class="text-sm sm:text-base text-slateui-200/85 leading-relaxed max-w-2xl">
+                                Специализированный комплекс в центре Краснодара: 4 изолированных профильных цеха для антигравийной оклейки полиуретаном, многоэтапной полировки, керамических составов 9H, многослойной шумоизоляции и беспокрасочного ремонта вмятин.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+                                <button type="button" onclick="navigateTo('calculator')" class="px-6 py-3.5 bg-champagne-500 hover:bg-champagne-400 text-carbon-950 font-extrabold text-xs sm:text-sm rounded-lg transition-colors text-center">
+                                    Открыть конфигуратор цены
+                                </button>
+                                <button type="button" onclick="openMaxDialog()" class="px-6 py-3.5 bg-carbon-800/90 hover:bg-carbon-750 text-slateui-50 border hairline-gold font-bold text-xs sm:text-sm rounded-lg transition-colors text-center flex items-center justify-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-champagne-500"></span>
+                                    <span>Написать в MAX</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3 телеметрические карточки студии -->
+                        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3.5">
+                            <div class="bg-carbon-850/90 backdrop-blur-md border hairline rounded-lg p-4 sm:p-5 flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-[10px] tracking-widest text-slateui-400 uppercase">ТОЛЩИНА ПОЛИУРЕТАНА</div>
+                                    <div class="text-xs sm:text-sm font-semibold text-slateui-200 mt-1">Алифатический TPU с Top-Coat</div>
+                                </div>
+                                <div class="font-mono text-lg sm:text-2xl font-bold text-champagne-400 tabular-nums shrink-0">
+                                    190–215 мкм
+                                </div>
+                            </div>
+
+                            <div class="bg-carbon-850/90 backdrop-blur-md border hairline rounded-lg p-4 sm:p-5 flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-[10px] tracking-widest text-slateui-400 uppercase">ПИСЬМЕННАЯ ГАРАНТИЯ</div>
+                                    <div class="text-xs sm:text-sm font-semibold text-slateui-200 mt-1">От пожелтения, расслоения и отклейки</div>
+                                </div>
+                                <div class="font-mono text-lg sm:text-2xl font-bold text-champagne-400 tabular-nums shrink-0">
+                                    до 10 лет
+                                </div>
+                            </div>
+
+                            <div class="bg-carbon-850/90 backdrop-blur-md border hairline rounded-lg p-4 sm:p-5 flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-[10px] tracking-widest text-slateui-400 uppercase">СТРУКТУРА КОМПЛЕКСА</div>
+                                    <div class="text-xs sm:text-sm font-semibold text-slateui-200 mt-1">Изолированные посты без пыли</div>
+                                </div>
+                                <div class="font-mono text-lg sm:text-2xl font-bold text-champagne-400 tabular-nums shrink-0">
+                                    4 цеха
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Каталог-директория: 4 крупных карточки отделов студии -->
+                <div class="space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div>
+                            <div class="font-mono text-xs tracking-[0.16em] text-champagne-500 uppercase">СТРУКТУРА КОМПЛЕКСА</div>
+                            <h2 class="font-display text-xl sm:text-2xl font-bold text-slateui-50 mt-1">
+                                Отделы студии NK.STUDIO
+                            </h2>
+                        </div>
+                        <div class="font-mono text-xs text-slateui-400">
+                            Тарифы масштабируются под выбранный класс кузова (<span id="home-class-label" class="text-champagne-400">Седан ×1.0</span>)
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- Отдел 01 -->
+                        <article class="bg-carbon-800 border hairline hover:border-champagne-500/60 rounded-xl p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-all">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between font-mono text-xs">
+                                    <span class="text-champagne-500 font-bold">01 / ОТДЕЛ АНТИГРАВИЙНОЙ ЗАЩИТЫ PPF</span>
+                                    <span class="text-slateui-400 tabular-nums">Срок: 1–4 дня</span>
+                                </div>
+                                <h3 class="font-display text-lg sm:text-xl font-bold text-slateui-50">
+                                    Бронеплёнка полиуретан, матовый сатин и защита оптики
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slateui-400 leading-relaxed">
+                                    Оклейка зоны риска и всего кузова полиуретаном 190–215 мкм с подворотом краёв без касания ножом лака, смена фактуры в матовый сатин, бронирование лобового стекла и фар.
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t hairline flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-[10px] text-slateui-400 uppercase">СТОИМОСТЬ ПАКЕТОВ</div>
+                                    <div id="home-price-ppf" class="font-mono text-lg font-bold text-slateui-50 tabular-nums mt-0.5">от 9 000 ₽</div>
+                                </div>
+                                <button type="button" onclick="navigateTo('ppf')" class="px-5 py-3 bg-carbon-750 hover:bg-champagne-500 text-slateui-50 hover:text-carbon-950 border hairline-gold font-bold text-xs rounded-lg transition-colors flex items-center gap-2">
+                                    <span>Перейти в отдел</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Отдел 02 -->
+                        <article class="bg-carbon-800 border hairline hover:border-champagne-500/60 rounded-xl p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-all">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between font-mono text-xs">
+                                    <span class="text-champagne-500 font-bold">02 / ОТДЕЛ ПОЛИРОВКИ И КЕРАМИКИ 9H</span>
+                                    <span class="text-slateui-400 tabular-nums">Срок: 1–2 дня</span>
+                                </div>
+                                <h3 class="font-display text-lg sm:text-xl font-bold text-slateui-50">
+                                    Коррекция ЛКП, керамические составы 9H и химчистка
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slateui-400 leading-relaxed">
+                                    Восстановительная полировка в 2 и 3 этапа под светом CRI 98+ с контролем толщиномером, многослойная керамика 9H, детейлинг-химчистка салона с разбором и озонацией.
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t hairline flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-[10px] text-slateui-400 uppercase">СТОИМОСТЬ УСЛУГ</div>
+                                    <div id="home-price-detailing" class="font-mono text-lg font-bold text-slateui-50 tabular-nums mt-0.5">от 6 500 ₽</div>
+                                </div>
+                                <button type="button" onclick="navigateTo('detailing')" class="px-5 py-3 bg-carbon-750 hover:bg-champagne-500 text-slateui-50 hover:text-carbon-950 border hairline-gold font-bold text-xs rounded-lg transition-colors flex items-center gap-2">
+                                    <span>Перейти в отдел</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Отдел 03 -->
+                        <article class="bg-carbon-800 border hairline hover:border-champagne-500/60 rounded-xl p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-all">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between font-mono text-xs">
+                                    <span class="text-champagne-500 font-bold">03 / ОТДЕЛ ШУМОИЗОЛЯЦИИ И PDR</span>
+                                    <span class="text-slateui-400 tabular-nums">Срок: 2 часа – 2 дня</span>
+                                </div>
+                                <h3 class="font-display text-lg sm:text-xl font-bold text-slateui-50">
+                                    Акустический комфорт в 4 слоя и удаление вмятин без покраски
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slateui-400 leading-relaxed">
+                                    Комплексная вибро- и звукоизоляция салона и арок с фотоотчётом каждого слоя для дилера, а также выправление вмятин от града и парковок по технологии PDR с сохранением заводского ЛКП.
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t hairline flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-[10px] text-slateui-400 uppercase">СТОИМОСТЬ РАБОТ</div>
+                                    <div id="home-price-acoustic" class="font-mono text-lg font-bold text-slateui-50 tabular-nums mt-0.5">от 4 000 ₽</div>
+                                </div>
+                                <button type="button" onclick="navigateTo('acoustic')" class="px-5 py-3 bg-carbon-750 hover:bg-champagne-500 text-slateui-50 hover:text-carbon-950 border hairline-gold font-bold text-xs rounded-lg transition-colors flex items-center gap-2">
+                                    <span>Перейти в отдел</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Отдел 04 -->
+                        <article class="bg-carbon-800 border hairline hover:border-champagne-500/60 rounded-xl p-6 sm:p-7 flex flex-col justify-between space-y-6 transition-all">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between font-mono text-xs">
+                                    <span class="text-champagne-500 font-bold">04 / КОНФИГУРАТОР И РАСЧЁТ ЦЕНЫ</span>
+                                    <span class="text-slateui-400 tabular-nums">Онлайн • 4 шага</span>
+                                </div>
+                                <h3 class="font-display text-lg sm:text-xl font-bold text-slateui-50">
+                                    Сводный калькулятор сметы и прямая запись в MAX
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slateui-400 leading-relaxed">
+                                    Соберите индивидуальный комплекс услуг из разных отделов под класс и модель вашего автомобиля, зафиксируйте итоговую стоимость и отправьте готовую спецификацию мастеру в MAX.
+                                </p>
+                            </div>
+
+                            <div class="pt-4 border-t hairline flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-[10px] text-slateui-400 uppercase">ОПЛАТА И ДОКУМЕНТЫ</div>
+                                    <div class="font-mono text-sm font-bold text-slateui-200 mt-0.5">Физ / Юрлица по договору</div>
+                                </div>
+                                <button type="button" onclick="navigateTo('calculator')" class="px-5 py-3 bg-champagne-500 hover:bg-champagne-400 text-carbon-950 font-extrabold text-xs rounded-lg transition-colors flex items-center gap-2">
+                                    <span>Рассчитать цену</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Прямая панель контактов студии в один клик -->
+                <div class="bg-carbon-800 border hairline rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="font-mono text-[10px] tracking-widest text-champagne-400 uppercase">ПРЯМАЯ СВЯЗЬ СО СТУДИЕЙ • КРАСНОДАР, УЛ. КРОПОТКИНА, 50</div>
+                        <div class="text-xs sm:text-sm text-slateui-200">
+                            Нажмите на номер телефона для копирования в буфер обмена или перейдите в официальный канал MAX
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" onclick="copyTextWithFeedback('+7 (995) 227-81-87', 'Номер Линии 1 скопирован')" class="px-4 py-2.5 bg-carbon-900 hover:bg-carbon-750 border hairline hover:border-champagne-500/60 rounded-lg font-mono text-xs font-semibold text-slateui-50 tabular-nums transition-colors flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5 text-champagne-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/></svg>
+                            <span>+7 (995) 227-81-87</span>
+                        </button>
+
+                        <button type="button" onclick="copyTextWithFeedback('+7 (993) 307-29-33', 'Номер Линии 2 скопирован')" class="px-4 py-2.5 bg-carbon-900 hover:bg-carbon-750 border hairline hover:border-champagne-500/60 rounded-lg font-mono text-xs font-semibold text-slateui-50 tabular-nums transition-colors flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5 text-champagne-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/></svg>
+                            <span>+7 (993) 307-29-33</span>
+                        </button>
+
+                        <a href="https://max.ru/channel_NKstuduo" target="_blank" rel="noopener" class="px-4 py-2.5 bg-champagne-500 hover:bg-champagne-400 text-carbon-950 font-mono text-xs font-bold rounded-lg transition-colors">
+                            max.ru/channel_NKstuduo
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ОТДЕЛ 1: АНТИГРАВИЙНАЯ ЗАЩИТА ПОЛИУРЕТАНОМ PPF (#ppf)           -->
+        <!-- =============================================================== -->
+        <section id="page-ppf" class="dept-page">
+            <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+                <!-- Хлебные крошки и заголовок отдела -->
+                <div class="border-b hairline pb-6 space-y-3">
+                    <nav class="flex items-center gap-2 font-mono text-xs text-slateui-400" aria-label="Навигационная цепочка">
+                        <button type="button" onclick="navigateTo('home')" class="hover:text-champagne-400 transition-colors">Главная</button>
+                        <span>/</span>
+                        <span class="text-champagne-400">Отдел антигравийной защиты PPF</span>
+                    </nav>
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                        <div>
+                            <div class="font-mono text-xs tracking-[0.14em] text-champagne-500 uppercase">ОТДЕЛ 01 • БЕСПЫЛЕВОЙ ОКЛЕЕЧНЫЙ ЦЕХ</div>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold text-slateui-50 mt-1">
+                                Антигравийная защита полиуретаном PPF
+                            </h1>
+                        </div>
+                        <div class="font-mono text-xs text-slateui-400">
+                            Активный класс расчёта: <span id="ppf-active-class" class="text-champagne-400 font-bold">Седан ×1.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Интерактивный селектор зон защиты кузова -->
+                <div class="space-y-5">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <button type="button" onclick="selectPpfZone('front')" id="ppf-zone-btn-front" class="ppf-zone-btn text-left p-4 rounded-xl border border-champagne-500 bg-carbon-750 transition-all">
+                            <div class="font-mono text-[10px] text-champagne-400 uppercase">КОНФИГУРАЦИЯ 01</div>
+                            <div class="text-xs sm:text-sm font-bold text-slateui-50 mt-1">Зона риска Front</div>
+                            <div id="ppf-btn-price-front" class="font-mono text-xs text-champagne-400 tabular-nums mt-1.5">65 000 ₽</div>
+                        </button>
+
+                        <button type="button" onclick="selectPpfZone('full')" id="ppf-zone-btn-full" class="ppf-zone-btn text-left p-4 rounded-xl border hairline bg-carbon-800 hover:bg-carbon-750 transition-all">
+                            <div class="font-mono text-[10px] text-slateui-400 uppercase">КОНФИГУРАЦИЯ 02</div>
+                            <div class="text-xs sm:text-sm font-bold text-slateui-50 mt-1">Полный кузов Глянец</div>
+                            <div id="ppf-btn-price-full" class="font-mono text-xs text-slateui-400 tabular-nums mt-1.5">185 000 ₽</div>
+                        </button>
+
+                        <button type="button" onclick="selectPpfZone('stealth')" id="ppf-zone-btn-stealth" class="ppf-zone-btn text-left p-4 rounded-xl border hairline bg-carbon-800 hover:bg-carbon-750 transition-all">
+                            <div class="font-mono text-[10px] text-slateui-400 uppercase">КОНФИГУРАЦИЯ 03</div>
+                            <div class="text-xs sm:text-sm font-bold text-slateui-50 mt-1">Матовый сатин Stealth</div>
+                            <div id="ppf-btn-price-stealth" class="font-mono text-xs text-slateui-400 tabular-nums mt-1.5">205 000 ₽</div>
+                        </button>
+
+                        <button type="button" onclick="selectPpfZone('windshield')" id="ppf-zone-btn-windshield" class="ppf-zone-btn text-left p-4 rounded-xl border hairline bg-carbon-800 hover:bg-carbon-750 transition-all">
+                            <div class="font-mono text-[10px] text-slateui-400 uppercase">КОНФИГУРАЦИЯ 04</div>
+                            <div class="text-xs sm:text-sm font-bold text-slateui-50 mt-1">Бронирование лобового стекла</div>
+                            <div id="ppf-btn-price-windshield" class="font-mono text-xs text-slateui-400 tabular-nums mt-1.5">22 000 ₽</div>
+                        </button>
+                    </div>
+
+                    <!-- Инженерный чертёж + спецификация выбранной зоны -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-carbon-800 border hairline rounded-xl p-5 sm:p-8">
+                        <div class="lg:col-span-7 bg-carbon-900 blueprint-grid border hairline rounded-lg p-4 sm:p-6 flex flex-col justify-between">
+                            <div class="flex items-center justify-between font-mono text-[10px] text-slateui-400 uppercase pb-3 border-b hairline">
+                                <span>ТЕХНИЧЕСКАЯ ПРОЕКЦИЯ КУЗОВА</span>
+                                <span id="ppf-blueprint-code" class="text-champagne-400">SCHEME: PPF-FRONT-200</span>
+                            </div>
+
+                            <div class="py-4">
+                                <svg viewBox="0 0 640 250" class="w-full h-auto" role="img" aria-label="Инженерный чертёж зон оклейки полиуретаном">
+                                    <defs>
+                                        <pattern id="stealthPattern" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                                            <line x1="0" y1="0" x2="0" y2="8" stroke="#C8A464" stroke-width="1.5" stroke-opacity="0.4" />
+                                        </pattern>
+                                    </defs>
+
+                                    <!-- Размерные оси -->
+                                    <line x1="20" y1="125" x2="620" y2="125" stroke="#ffffff" stroke-opacity="0.07" stroke-dasharray="4 4"/>
+                                    <line x1="60" y1="18" x2="60" y2="232" stroke="#ffffff" stroke-opacity="0.06"/>
+                                    <line x1="580" y1="18" x2="580" y2="232" stroke="#ffffff" stroke-opacity="0.06"/>
+
+                                    <!-- Базовый силуэт автомобиля сверху -->
+                                    <path
+                                        d="M 60 72 C 48 90, 48 160, 60 178 C 84 196, 136 202, 190 202 L 476 202 C 528 202, 566 192, 580 174 C 590 158, 590 92, 580 76 C 566 58, 528 48, 476 48 L 190 48 C 136 48, 84 54, 60 72 Z"
+                                        fill="#13161E" stroke="#4B5563" stroke-width="1.5"
+                                    />
+
+                                    <!-- Зона 1: Front Risk -->
+                                    <g id="ppf-svg-front">
+                                        <path d="M 60 72 C 48 90, 48 160, 60 178 C 84 196, 136 202, 212 202 L 222 170 L 222 80 L 212 48 C 136 48, 84 54, 60 72 Z"
+                                            fill="#C8A464" fill-opacity="0.34" stroke="#C8A464" stroke-width="2"/>
+                                        <path d="M 216 54 L 290 62 L 286 71 L 213 66 Z" fill="#C8A464" fill-opacity="0.8"/>
+                                        <path d="M 216 196 L 290 188 L 286 179 L 213 184 Z" fill="#C8A464" fill-opacity="0.8"/>
+                                        <rect x="286" y="71" width="18" height="108" fill="#C8A464" fill-opacity="0.55"/>
+                                        <rect x="224" y="32" width="24" height="14" rx="4" fill="#C8A464" fill-opacity="0.85"/>
+                                        <rect x="224" y="204" width="24" height="14" rx="4" fill="#C8A464" fill-opacity="0.85"/>
+                                    </g>
+
+                                    <!-- Зона 2: Full Body Gloss -->
+                                    <path id="ppf-svg-full"
+                                        d="M 60 72 C 48 90, 48 160, 60 178 C 84 196, 136 202, 190 202 L 476 202 C 528 202, 566 192, 580 174 C 590 158, 590 92, 580 76 C 566 58, 528 48, 476 48 L 190 48 C 136 48, 84 54, 60 72 Z"
+                                        fill="#C8A464" fill-opacity="0.28" stroke="#C8A464" stroke-width="2.2" class="hidden"
+                                    />
+
+                                    <!-- Зона 3: Matte Satin Stealth -->
+                                    <path id="ppf-svg-stealth"
+                                        d="M 60 72 C 48 90, 48 160, 60 178 C 84 196, 136 202, 190 202 L 476 202 C 528 202, 566 192, 580 174 C 590 158, 590 92, 580 76 C 566 58, 528 48, 476 48 L 190 48 C 136 48, 84 54, 60 72 Z"
+                                        fill="url(#stealthPattern)" stroke="#E8D0A1" stroke-width="2.2" class="hidden"
+                                    />
+
+                                    <!-- Остекление и крыша -->
+                                    <path id="ppf-windshield-shape" d="M 213 66 L 284 71 C 294 102, 294 148, 284 179 L 213 184 C 224 148, 224 102, 213 66 Z"
+                                        fill="#0B0D12" stroke="#6B7280" stroke-width="1.25"/>
+                                    <rect x="304" y="74" width="154" height="102" rx="10" fill="#0E1117" stroke="#4B5563" stroke-width="1.25"/>
+                                    <path d="M 472 71 L 532 78 C 540 106, 540 144, 532 172 L 472 179 C 479 146, 479 104, 472 71 Z"
+                                        fill="#0B0D12" stroke="#6B7280" stroke-width="1.25"/>
+
+                                    <!-- Фары -->
+                                    <path d="M 62 70 C 76 63, 92 60, 106 62 L 92 76 L 60 80 Z" fill="#E8D0A1" fill-opacity="0.85"/>
+                                    <path d="M 62 180 C 76 187, 92 190, 106 188 L 92 174 L 60 170 Z" fill="#E8D0A1" fill-opacity="0.85"/>
+
+                                    <text x="94" y="129" fill="#F3F4F6" font-size="9.5" font-family="JetBrains Mono, monospace" font-weight="700">FRONT IMPACT ZONE</text>
+                                    <text x="334" y="129" fill="#8E95A2" font-size="9.5" font-family="JetBrains Mono, monospace">CABIN / ROOF</text>
+                                </svg>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t hairline font-mono text-[11px] text-slateui-400">
+                                <span>ПЛЁНКИ: LLUMAR / SUNTEK / HEXIS</span>
+                                <span class="text-champagne-400">РАСКРОЙ НА ПЛОТТЕРЕ + ПОДВОРОТ</span>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 flex flex-col justify-between space-y-5">
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between font-mono text-xs">
+                                    <span id="ppf-spec-badge" class="text-champagne-400 uppercase">TPU 200 МКМ • ГИДРОФОБНЫЙ TOP-COAT</span>
+                                    <span id="ppf-spec-duration" class="text-slateui-400 bg-carbon-900 border hairline px-2.5 py-1 rounded tabular-nums">Срок: 1–2 дня</span>
+                                </div>
+
+                                <h2 id="ppf-spec-title" class="font-display text-lg sm:text-xl font-bold text-slateui-50">
+                                    Пакет «Зона риска Front»
+                                </h2>
+
+                                <p id="ppf-spec-desc" class="text-xs sm:text-sm text-slateui-400 leading-relaxed">
+                                    Надёжная защита передней полусферы кузова от гравия, сколов и дорожного пескоструя. Плёнка обладает эффектом самозаживления мелких царапин при нагреве.
+                                </p>
+
+                                <div class="bg-carbon-900 border hairline rounded-lg p-4 space-y-2">
+                                    <div class="font-mono text-[10px] text-slateui-400 uppercase">СПЕЦИФИКАЦИЯ И ЭЛЕМЕНТЫ:</div>
+                                    <ul id="ppf-spec-bullets" class="space-y-1.5 text-xs text-slateui-200">
+                                        <!-- Заполняется из JS -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-[10px] text-slateui-400 uppercase">ЦЕНА ДЛЯ ВЫБРАННОГО КЛАССА</div>
+                                    <div id="ppf-spec-price" class="font-mono text-2xl font-bold text-champagne-400 tabular-nums mt-0.5">65 000 ₽</div>
+                                </div>
+
+                                <button type="button" onclick="addSelectedPpfZoneToDrawer()" class="px-5 py-3.5 bg-champagne-500 hover:bg-champagne-400 text-carbon-950 font-extrabold text-xs rounded-lg transition-colors text-center">
+                                    + Добавить в расчёт цены
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Прайс-таблица отдела PPF (5 позиций) -->
+                <div class="space-y-4">
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-slateui-50">
+                        Тарифы отдела антигравийной защиты PPF
+                    </h2>
+                    <div id="ppf-table-container" class="space-y-2.5">
+                        <!-- Генерируется из JS -->
+                    </div>
+                </div>
+
+                <!-- 3-этапный протокол установки плёнки -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                    <div class="bg-carbon-800 border hairline rounded-xl p-5 space-y-2">
+                        <div class="font-mono text-xs font-bold text-champagne-500">ЭТАП 01 • ПОДГОТОВКА И ГЛИНА</div>
+                        <h3 class="font-display text-sm font-bold text-slateui-50">Глубокая деконтаминация ЛКП</h3>
+                        <p class="text-xs text-slateui-400 leading-relaxed">
+                            Двухфазная мойка, удаление битума и металлических вкраплений, очистка синтетической глиной и обезжиривание кромок под заворот.
+                        </p>
+                    </div>
+
+                    <div class="bg-carbon-800 border hairline rounded-xl p-5 space-y-2">
+                        <div class="font-mono text-xs font-bold text-champagne-500">ЭТАП 02 • РАСКРОЙ ПО ЛЕКАЛАМ</div>
+                        <h3 class="font-display text-sm font-bold text-slateui-50">Подворот краёв без касания ножом</h3>
+                        <p class="text-xs text-slateui-400 leading-relaxed">
+                            Плоттерный раскрой с припуском под загиб внутрь панели. Полностью исключаем прорезание заводского лака на деталях кузова.
+                        </p>
+                    </div>
+
+                    <div class="bg-carbon-800 border hairline rounded-xl p-5 space-y-2">
+                        <div class="font-mono text-xs font-bold text-champagne-500">ЭТАП 03 • КОНТРОЛЬ В СВЕТЛОМ БОКСЕ</div>
+                        <h3 class="font-display text-sm font-bold text-slateui-50">Термофиксация и выдача</h3>
+                        <p class="text-xs text-slateui-400 leading-relaxed">
+                            Инфракрасная сушка подворотов, инспекция под проявочным светом 5000K и приглашение на бесплатную контрольную мойку через 10 дней.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ОТДЕЛ 2: ПОЛИРОВКА, КЕРАМИКА 9H И ХИМЧИСТКА (#detailing)        -->
+        <!-- =============================================================== -->
+        <section id="page-detailing" class="dept-page">
+            <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+                <!-- Хлебные крошки и заголовок отдела -->
+                <div class="border-b hairline pb-6 space-y-3">
+                    <nav class="flex items-center gap-2 font-mono text-xs text-slateui-400" aria-label="Навигационная цепочка">
+                        <button type="button" onclick="navigateTo('home')" class="hover:text-champagne-400 transition-colors">Главная</button>
+                        <span>/</span>
+                        <span class="text-champagne-400">Отдел полировки и керамики</span>
+                    </nav>
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                        <div>
+                            <div class="font-mono text-xs tracking-[0.14em] text-champagne-500 uppercase">ОТДЕЛ 02 • КОРРЕКЦИЯ ЛКП И ЗАЩИТНЫЕ СОСТАВЫ</div>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold text-slateui-50 mt-1">
+                                Восстановительная полировка, керамика 9H и химчистка
+                            </h1>
+                        </div>
+                        <div class="font-mono text-xs text-slateui-400">
+                            Активный класс расчёта: <span id="det-active-class" class="text-champagne-400 font-bold">Седан ×1.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Сравнительный обзор технологий (2-этапная vs 3-этапная полировка, 9H, химчистка) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <div class="lg:col-span-5 relative rounded-xl overflow-hidden border hairline bg-carbon-800 img-fallback-bg min-h-[260px]">
+                        <img
+                            src="https://images.unsplash.com/photo-1760688962025-e56c8022daf8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                            alt="Восстановительная полировка кузова в NK.STUDIO"
+                            class="absolute inset-0 w-full h-full object-cover opacity-55"
+                            onerror="this.style.display='none'"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-carbon-900 via-carbon-900/40 to-transparent"></div>
+                        <div class="relative h-full p-6 flex flex-col justify-end space-y-2">
+                            <span class="font-mono text-[10px] tracking-widest text-champagne-400 uppercase">КОНТРОЛЬ ТОЛЩИНОМЕРОМ ДО 1 МКМ</span>
+                            <h2 class="font-display text-lg font-bold text-slateui-50">
+                                Сохраняем заводской лак, удаляя до 95% риски и голограмм
+                            </h2>
+                            <p class="text-xs text-slateui-200/85">
+                                Работаем эксцентриковыми и роторными машинками Rupes с безсиликоновыми пастами и обязательным замером толщины ЛКП на каждой панели.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-carbon-800 border hairline rounded-xl p-5 space-y-2.5">
+                            <div class="font-mono text-xs font-bold text-champagne-500">2 ЭТАПА • ЛЁГКАЯ КОРРЕКЦИЯ</div>
+                            <h3 class="font-display text-sm font-bold text-slateui-50">Освежающая полировка</h3>
+                            <p class="text-xs text-slateui-400 leading-relaxed">
+                                Подходит для новых авто и кузовов без глубоких царапин. Убирает мелкую мойку-паутинку, возвращает глубину цвета и снимает не более 1.5–2 мкм лака.
+                            </p>
+                        </div>
+
+                        <div class="bg-carbon-800 border hairline rounded-xl p-5 space-y-2.5">
+                            <div class="font-mono text-xs font-bold text-champagne-500">3 ЭТАПА • ГЛУБОКОЕ ВОССТАНОВЛЕНИЕ</div>
+                            <h3 class="font-display text-sm font-bold text-slateui-50">Восстановительная коррекция ЛКП</h3>
+                            <p class="text-xs text-slateui-400 leading-relaxed">
+                                Режущий, выравнивающий и антиголограммный проходы. Устраняет матовость, следы веток, птичьего помёта и жёстких портальных моек.
+                            </p>
+                        </div>
+
+                        <div class="bg-carbon-800 border hairline rounded-xl p-5 space-y-2.5">
+                            <div class="font-mono text-xs font-bold text-champagne-500">КЕРАМИКА 9H • 2 СЛОЯ + TOP-COAT</div>
+                            <h3 class="font-display text-sm font-bold text-slateui-50">Керамическая защита кузова</h3>
+                            <p class="text-xs text-slateui-400 leading-relaxed">
+                                Создаёт прочный кристаллический барьер против реагентов, выгорания на южном солнце и облегчает мойку за счёт выраженного гидрофобного угла.
+                            </p>
+                        </div>
+
+                        <div class="bg-carbon-800 border hairline rounded-xl p-5 space-y-2.5">
+                            <div class="font-mono text-xs font-bold text-champagne-500">ДЕТЕЙЛИНГ ИНТЕРЬЕРА + ОЗОНАЦИЯ</div>
+                            <h3 class="font-display text-sm font-bold text-slateui-50">Химчистка с разбором салона</h3>
+                            <p class="text-xs text-slateui-400 leading-relaxed">
+                                Деликатная очистка кожи, алькантары, потолка и воздуховодов нейтральными биосоставами с последующей пропиткой кожи и озонацией климата.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Прайс-таблица отдела полировки и керамики (5 позиций) -->
+                <div class="space-y-4">
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-slateui-50">
+                        Тарифы отдела полировки, керамики и химчистки
+                    </h2>
+                    <div id="detailing-table-container" class="space-y-2.5">
+                        <!-- Генерируется из JS -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ОТДЕЛ 3: ШУМОИЗОЛЯЦИЯ САЛОНА И УДАЛЕНИЕ ВМЯТИН PDR (#acoustic)  -->
+        <!-- =============================================================== -->
+        <section id="page-acoustic" class="dept-page">
+            <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
+
+                <!-- Хлебные крошки и заголовок отдела -->
+                <div class="border-b hairline pb-6 space-y-3">
+                    <nav class="flex items-center gap-2 font-mono text-xs text-slateui-400" aria-label="Навигационная цепочка">
+                        <button type="button" onclick="navigateTo('home')" class="hover:text-champagne-400 transition-colors">Главная</button>
+                        <span>/</span>
+                        <span class="text-champagne-400">Отдел шумоизоляции и PDR</span>
+                    </nav>
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                        <div>
+                            <div class="font-mono text-xs tracking-[0.14em] text-champagne-500 uppercase">ОТДЕЛ 03 • АКУСТИЧЕСКИЙ ТЮНИНГ И РЕСТАВРАЦИЯ БЕЗ ПОКРАСКИ</div>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold text-slateui-50 mt-1">
+                                Шумоизоляция салона и удаление вмятин PDR
+                            </h1>
+                        </div>
+                        <div class="font-mono text-xs text-slateui-400">
+                            Активный класс расчёта: <span id="aco-active-class" class="text-champagne-400 font-bold">Седан ×1.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Техническая разбивка 4-слойной шумоизоляции и технологии PDR -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Левая карточка: 4-слойная шумоизоляция -->
+                    <div class="bg-carbon-800 border hairline rounded-xl p-6 sm:p-7 space-y-5">
+                        <div class="flex items-center justify-between font-mono text-xs">
+                            <span class="text-champagne-400 font-bold">АКУСТИЧЕСКИЙ ПАКЕТ • 4 СЛОЯ</span>
+                            <span class="text-slateui-400">СНИЖЕНИЕ ШУМА ДО -52%</span>
+                        </div>
+                        <h2 class="font-display text-lg font-bold text-slateui-50">
+                            Многослойная шумоизоляция с фотоотчётом для дилера
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slateui-400 leading-relaxed">
+                            Используем облегчённые мастичные вибродемпферы и влагостойкие мембраны нового поколения. Каждый этап прикатки валиком фиксируем на фото и передаём владельцу для сохранения дилерской гарантии.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                            <div class="bg-carbon-900 border hairline rounded-lg p-3.5">
+                                <div class="font-mono text-[10px] text-champagne-500">СЛОЙ 01 • ВИБРОДЕМПФЕР</div>
+                                <div class="text-xs font-bold text-slateui-50 mt-1">Мастичный виброизолятор 3–4 мм</div>
+                                <div class="text-[11px] text-slateui-400 mt-0.5">Гашение структурного резонанса металла</div>
+                            </div>
+                            <div class="bg-carbon-900 border hairline rounded-lg p-3.5">
+                                <div class="font-mono text-[10px] text-champagne-500">СЛОЙ 02 • ЗВУКОИЗОЛЯТОР</div>
+                                <div class="text-xs font-bold text-slateui-50 mt-1">Закрытоячеистый сэндвич 6 мм</div>
+                                <div class="text-[11px] text-slateui-400 mt-0.5">Блокировка низкочастотного гула дороги</div>
+                            </div>
+                            <div class="bg-carbon-900 border hairline rounded-lg p-3.5">
+                                <div class="font-mono text-[10px] text-champagne-500">СЛОЙ 03 • ШУМОПОГЛОТИТЕЛЬ</div>
+                                <div class="text-xs font-bold text-slateui-50 mt-1">Акустическая мембрана + волна</div>
+                                <div class="text-[11px] text-slateui-400 mt-0.5">Поглощение средних и высоких частот</div>
+                            </div>
+                            <div class="bg-carbon-900 border hairline rounded-lg p-3.5">
+                                <div class="font-mono text-[10px] text-champagne-500">СЛОЙ 04 • АНТИСКРИП</div>
+                                <div class="text-xs font-bold text-slateui-50 mt-1">Уплотнение стыков и клипс</div>
+                                <div class="text-[11px] text-slateui-400 mt-0.5">Устранение сверчков пластиковых карт</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая карточка: Беспокрасочное удаление вмятин PDR -->
+                    <div class="bg-carbon-800 border hairline rounded-xl p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between font-mono text-xs">
+                                <span class="text-champagne-400 font-bold">ТЕХНОЛОГИЯ PDR</span>
+                                <span class="text-slateui-400">СОХРАНЕНИЕ ЗАВОДСКОГО ЛКП</span>
+                            </div>
+                            <h2 class="font-display text-lg font-bold text-slateui-50">
+                                Удаление вмятин без шпаклёвки и перекраса детали
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slateui-400 leading-relaxed">
+                                Восстанавливаем геометрию кузовных панелей после града, каштанов и парковочных контактов с помощью профессиональных рычагов-крючков, клеевых систем и индукционного оборудования.
+                            </p>
+
+                            <ul class="space-y-2.5 text-xs text-slateui-200 bg-carbon-900 border hairline rounded-lg p-4">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="font-mono text-champagne-500">01</span>
+                                    <span>Деталь остаётся в заводском окрасе — толщиномер показывает штатные значения при продаже авто</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="font-mono text-champagne-500">02</span>
+                                    <span>Отсутствие риска непопадания в оттенок или шагрень при перекраске</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="font-mono text-champagne-500">03</span>
+                                    <span>Срок ремонта одной парковочной вмятины — от 40 минут до 3 часов в день обращения</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-3 border-t hairline flex items-center justify-between font-mono text-xs text-slateui-400">
+                            <span>ОЦЕНКА ВМЯТИНЫ ПО ФОТО В MAX</span>
+                            <button type="button" onclick="openMaxDialog()" class="text-champagne-400 hover:text-slateui-50 font-bold transition-colors">
+                                Отправить фото в MAX →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Прайс-таблица отдела шумоизоляции и PDR (4 позиции) -->
+                <div class="space-y-4">
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-slateui-50">
+                        Тарифы отдела шумоизоляции и ремонта PDR
+                    </h2>
+                    <div id="acoustic-table-container" class="space-y-2.5">
+                        <!-- Генерируется из JS -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ОТДЕЛ 4: АРХИВ ВЫПОЛНЕННЫХ ПРОЕКТОВ ПО ОТДЕЛАМ (#cases)         -->
+        <!-- =============================================================== -->
+        <section id="page-cases" class="dept-page">
+            <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+
+                <!-- Хлебные крошки и заголовок -->
+                <div class="border-b hairline pb-6 space-y-3">
+                    <nav class="flex items-center gap-2 font-mono text-xs text-slateui-400" aria-label="Навигационная цепочка">
+                        <button type="button" onclick="navigateTo('home')" class="hover:text-champagne-400 transition-colors">Главная</button>
+                        <span>/</span>
+                        <span class="text-champagne-400">Архив работ</span>
+                    </nav>
+                    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                        <div>
+                            <div class="font-mono text-xs tracking-[0.14em] text-champagne-500 uppercase">ПОРТФОЛИО СТУДИИ • КРАСНОДАР</div>
+                            <h1 class="font-display text-2xl sm:text-3xl font-bold text-slateui-50 mt-1">
+                                Архив выполненных проектов по отделам
+                            </h1>
+                        </div>
+
+                        <!-- Фильтры по отделам -->
+                        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                            <button type="button" onclick="filterCases('all')" data-cfilter="all" class="case-filter-btn shrink-0 px-4 py-2 rounded-lg text-xs font-bold bg-champagne-500 text-carbon-950 transition-colors">
+                                Все проекты (6)
+                            </button>
+                            <button type="button" onclick="filterCases('ppf')" data-cfilter="ppf" class="case-filter-btn shrink-0 px-4 py-2 rounded-lg text-xs font-bold bg-carbon-800 border hairline text-slateui-200 hover:border-champagne-500/50 transition-colors">
+                                Защита PPF
+                            </button>
+                            <button type="button" onclick="filterCases('detailing')" data-cfilter="detailing" class="case-filter-btn shrink-0 px-4 py-2 rounded-lg text-xs font-bold bg-carbon-800 border hairline text-slateui-200 hover:border-champagne-500/50 transition-colors">
+                                Полировка и керамика
+                            </button>
+                            <button type="button" onclick="filterCases('acoustic')" data-cfilter="acoustic" class="case-filter-btn shrink-0 px-4 py-2 rounded-lg text-xs font-bold bg-carbon-800 border hairline text-slateui-200 hover:border-champagne-500/50 transition-colors">
+                                Шумоизоляция и PDR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Сетка 6 корпоративных кейсов -->
+                <div id="cases-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Заполняется из JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ОТДЕЛ 5: КАЛЬКУЛЯТОР СТОИМОСТИ И ЗАПИСИ В MAX (#calculator)     -->
+        <!-- =============================================================== -->
+        <section id="page-calculator" class="dept-page">
+            <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
+
+                <!-- Хлебные крошки и заголовок -->
+                <div class="border-b hairline pb-6 space-y-3">
+                    <nav class="flex items-center gap-2 font-mono text-xs text-slateui-400" aria-label="Навигационная цепочка">
+                        <button type="button" onclick="navigateTo('home')" class="hover:text-champagne-400 transition-colors">Главная</button>
+                        <span>/</span>
+                        <span class="text-champagne-400">Калькулятор стоимости</span>
+                    </nav>
+                    <div>
+                        <div class="font-mono text-xs tracking-[0.14em] text-champagne-500 uppercase">ОТДЕЛ РАСЧЁТА СТОИМОСТИ И ЗАПИСИ В БОКС</div>
+                        <h1 class="font-display text-2xl sm:text-3xl font-bold text-slateui-50 mt-1">
+                            Конфигуратор сметы и заявка в MAX
+                        </h1>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                    <!-- Левая колонка: 4 шага конфигурации -->
+                    <div class="lg:col-span-7 space-y-6">
+
+                        <!-- ШАГ 1: КЛАСС КУЗОВА -->
+                        <div class="bg-carbon-800 border hairline rounded-xl p-6 space-y-4">
+                            <div class="flex items-center justify-between border-b hairline pb-3">
+                                <span class="font-mono text-xs font-bold text-champagne-500 uppercase">ШАГ 01 / КЛАСС АВТОМОБИЛЯ</span>
+                                <span id="calc-step1-mult" class="font-mono text-xs text-slateui-400 tabular-nums">КОЭФФИЦИЕНТ ×1.0</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <button type="button" onclick="setCarClass(1.0)" data-cstep="1" class="cstep-btn p-4 rounded-lg border border-champagne-500 bg-carbon-750 text-left space-y-1 transition-all">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-slateui-50">Седан / Купе</span>
+                                        <span class="font-mono text-xs font-bold text-champagne-400 tabular-nums">×1.0</span>
+                                    </div>
+                                    <p class="text-[11px] text-slateui-400">Camry, E-Class, BMW 3/5</p>
+                                </button>
+
+                                <button type="button" onclick="setCarClass(1.2)" data-cstep="1.2" class="cstep-btn p-4 rounded-lg border hairline bg-carbon-900 hover:border-champagne-500/50 text-left space-y-1 transition-all">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-slateui-50">Кроссовер SUV</span>
+                                        <span class="font-mono text-xs font-bold text-slateui-400 tabular-nums">×1.2</span>
+                                    </div>
+                                    <p class="text-[11px] text-slateui-400">Monjaro, BMW X5, RAV4</p>
+                                </button>
+
+                                <button type="button" onclick="setCarClass(1.4)" data-cstep="1.4" class="cstep-btn p-4 rounded-lg border hairline bg-carbon-900 hover:border-champagne-500/50 text-left space-y-1 transition-all">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-xs font-bold text-slateui-50">Внедорожник / Минивэн</span>
+                                        <span class="font-mono text-xs font-bold text-slateui-400 tabular-nums">×1.4</span>
+                                    </div>
+                                    <p class="text-[11px] text-slateui-400">Li L7/L9, Zeekr 001, LC 300</p>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- ШАГ 2: ОСНОВНОЙ ПАКЕТ ОТДЕЛА -->
+                        <div class="bg-carbon-800 border hairline rounded-xl p-6 space-y-4">
+                            <div class="flex items-center justify-between border-b hairline pb-3">
+                                <span class="font-mono text-xs font-bold text-champagne-500 uppercase">ШАГ 02 / БАЗОВЫЙ ПАКЕТ ОТДЕЛА</span>
+                                <span class="font-mono text-xs text-slateui-400">PPF / ПОЛИРОВКА / ШУМОИЗОЛЯЦИЯ</span>
+                            </div>
+
+                            <div id="calc-base-packages" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <!-- Заполняется из JS -->
+                            </div>
+                        </div>
+
+                        <!-- ШАГ 3: ДОПОЛНИТЕЛЬНЫЕ МОДУЛИ -->
+                        <div class="bg-carbon-800 border hairline rounded-xl p-6 space-y-4">
+                            <div class="flex items-center justify-between border-b hairline pb-3">
+                                <span class="font-mono text-xs font-bold text-champagne-500 uppercase">ШАГ 03 / ДОПОЛНИТЕЛЬНЫЕ МОДУЛИ</span>
+                                <span class="font-mono text-xs text-slateui-400">ОПЦИИ И ЗАЩИТА ЭЛЕМЕНТОВ</span>
+                            </div>
+
+                            <div id="calc-modules-list" class="space-y-2.5">
+                                <!-- Заполняется из JS -->
+                            </div>
+                        </div>
+
+                        <!-- ШАГ 4: АВТОМОБИЛЬ И ЖЕЛАЕМАЯ ДАТА -->
+                        <div class="bg-carbon-800 border hairline rounded-xl p-6 space-y-4">
+                            <div class="flex items-center justify-between border-b hairline pb-3">
+                                <span class="font-mono text-xs font-bold text-champagne-500 uppercase">ШАГ 04 / ПАРАМЕТРЫ ЗАПИСИ В БОКС</span>
+                                <span class="font-mono text-xs text-slateui-400">КРОПОТКИНА, 50</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="calc-car-input" class="block font-mono text-[11px] text-slateui-400 uppercase mb-1.5">
+                                        МАРКА И МОДЕЛЬ АВТОМОБИЛЯ
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="calc-car-input"
+                                        oninput="updateCarModel(this.value)"
+                                        placeholder="Например: BMW X5 G05 или Zeekr 001"
+                                        class="w-full bg-carbon-900 border hairline focus:border-champagne-500 rounded-lg px-4 py-3 text-sm text-slateui-50 placeholder-slateui-500 outline-none transition-colors"
+                                    >
+                                </div>
+
+                                <div>
+                                    <label for="calc-date-input" class="block font-mono text-[11px] text-slateui-400 uppercase mb-1.5">
+                                        ЖЕЛАЕМАЯ ДАТА ЗАЕЗДА
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="calc-date-input"
+                                        oninput="updatePreferredDate(this.value)"
+                                        placeholder="Например: В субботу утром"
+                                        class="w-full bg-carbon-900 border hairline focus:border-champagne-500 rounded-lg px-4 py-3 text-sm text-slateui-50 placeholder-slateui-500 outline-none transition-colors"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Правая колонка: Sticky сводка спецификации -->
+                    <div class="lg:col-span-5 lg:sticky lg:top-24">
+                        <div class="bg-carbon-800 border hairline-gold rounded-xl p-6 space-y-5 shadow-2xl">
+                            <div class="flex items-center justify-between border-b hairline pb-4">
+                                <div>
+                                    <div class="font-mono text-[10px] tracking-widest text-champagne-400 uppercase">СПЕЦИФИКАЦИЯ NK.STUDIO</div>
+                                    <h2 class="font-display text-base font-bold text-slateui-50 mt-0.5">Сводный расчёт цены</h2>
+                                </div>
+                                <span id="calc-summary-class" class="font-mono text-xs text-champagne-400 bg-carbon-900 border hairline px-2.5 py-1 rounded tabular-nums">
+                                    Седан ×1.0
+                                </span>
+                            </div>
+
+                            <div class="bg-carbon-900 border hairline rounded-lg p-3.5 grid grid-cols-2 gap-3 font-mono text-xs">
+                                <div>
+                                    <div class="text-[10px] text-slateui-400 uppercase">АВТОМОБИЛЬ</div>
+                                    <div id="calc-summary-car" class="text-slateui-50 font-semibold mt-0.5 truncate">Не указан</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-slateui-400 uppercase">ДАТА ЗАПИСИ</div>
+                                    <div id="calc-summary-date" class="text-champagne-400 font-semibold mt-0.5 truncate">По согласованию</div>
+                                </div>
+                            </div>
+
+                            <div id="calc-summary-lines" class="space-y-2 max-h-72 overflow-y-auto pr-1">
+                                <!-- Заполняется из JS -->
+                            </div>
+
+                            <div class="pt-4 border-t hairline space-y-4">
+                                <div class="flex items-baseline justify-between">
+                                    <span class="font-mono text-xs text-slateui-400 uppercase">ИТОГОВАЯ ЦЕНА:</span>
+                                    <span id="calc-summary-total" class="font-mono text-3xl font-bold text-champagne-400 tabular-nums">0 ₽</span>
+                                </div>
+
+                                <button type="button" onclick="sendOrderToMax()" class="w-full py-4 px-5 bg-champagne-500 hover:bg-champagne-400 text-carbon-950 font-extrabold text-xs sm:text-sm rounded-lg transition-colors flex items-center justify-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-carbon-950"></span>
+                                    <span>Скопировать расчёт и открыть MAX</span>
+                                </button>
+
+                                <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                                    <button type="button" onclick="copyTextWithFeedback('+7 (995) 227-81-87', 'Номер +7 (995) 227-81-87 скопирован')" class="py-2 px-2 bg-carbon-900 hover:bg-carbon-750 border hairline text-slateui-400 hover:text-slateui-50 rounded transition-colors tabular-nums">
+                                        +7 (995) 227-81-87
+                                    </button>
+                                    <button type="button" onclick="copyTextWithFeedback('+7 (993) 307-29-33', 'Номер +7 (993) 307-29-33 скопирован')" class="py-2 px-2 bg-carbon-900 hover:bg-carbon-750 border hairline text-slateui-400 hover:text-slateui-50 rounded transition-colors tabular-nums">
+                                        +7 (993) 307-29-33
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- КОРПОРАТИВНЫЙ ПОДВАЛ СТУДИИ                                         -->
+    <!-- =================================================================== -->
+    <footer class="bg-carbon-950 border-t hairline py-8 mt-auto">
+        <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="space-y-1">
+                <div class="font-display font-bold text-sm tracking-[0.06em] text-slateui-50 uppercase">
+                    NK<span class="text-champagne-500">.</span>STUDIO
+                </div>
+                <div class="font-mono text-[11px] text-slateui-400">
+                    Краснодар, ул. Кропоткина, 50 • Работаем с физическими и юридическими лицами
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-slateui-400">
+                <button type="button" onclick="navigateTo('home')" class="hover:text-slateui-50 transition-colors">Главная</button>
+                <button type="button" onclick="navigateTo('ppf')" class="hover:text-slateui-50 transition-colors">Отдел PPF</button>
+                <button type="button" onclick="navigateTo('detailing')" class="hover:text-slateui-50 transition-colors">Детейлинг</button>
+                <button type="button" onclick="navigateTo('acoustic')" class="hover:text-slateui-50 transition-colors">Шумоизоляция &amp; PDR</button>
+                <button type="button" onclick="navigateTo('cases')" class="hover:text-slateui-50 transition-colors">Проекты</button>
+                <button type="button" onclick="navigateTo('calculator')" class="hover:text-slateui-50 transition-colors">Калькулятор</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                <button type="button" onclick="copyTextWithFeedback('+7 (995) 227-81-87', 'Номер скопирован')" class="px-3 py-1.5 bg-carbon-800 hover:bg-champagne-500 text-slateui-200 hover:text-carbon-950 border hairline rounded transition-colors tabular-nums">
+                    +7 (995) 227-81-87
+                </button>
+                <button type="button" onclick="copyTextWithFeedback('+7 (993) 307-29-33', 'Номер скопирован')" class="px-3 py-1.5 bg-carbon-800 hover:bg-champagne-500 text-slateui-200 hover:text-carbon-950 border hairline rounded transition-colors tabular-nums">
+                    +7 (993) 307-29-33
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!-- МОБИЛЬНАЯ ПАНЕЛЬ НАВИГАЦИИ ПО ОТДЕЛАМ (ДЛЯ ПРОСМОТРА В MAX)         -->
+    <!-- =================================================================== -->
+    <nav class="xl:hidden fixed bottom-0 inset-x-0 z-40 bg-carbon-950/95 backdrop-blur-md border-t hairline grid grid-cols-6 h-16" aria-label="Мобильная навигация">
+        <button type="button" onclick="navigateTo('home')" data-dept="home" class="dept-mob-btn flex items-center justify-center text-champagne-400 border-r hairline text-[10px] font-bold">
+            Главная
+        </button>
+        <button type="button" onclick="navigateTo('ppf')" data-dept="ppf" class="dept-mob-btn flex items-center justify-center text-slateui-400 border-r hairline text-[10px] font-bold">
+            PPF
+        </button>
+        <button type="button" onclick="navigateTo('detailing')" data-dept="detailing" class="dept-mob-btn flex items-center justify-center text-slateui-400 border-r hairline text-[10px] font-bold">
+            Детейлинг
+        </button>
+        <button type="button" onclick="navigateTo('acoustic')" data-dept="acoustic" class="dept-mob-btn flex items-center justify-center text-slateui-400 border-r hairline text-[10px] font-bold">
+            Шум/PDR
+        </button>
+        <button type="button" onclick="navigateTo('cases')" data-dept="cases" class="dept-mob-btn flex items-center justify-center text-slateui-400 border-r hairline text-[10px] font-bold">
+            Проекты
+        </button>
+        <button type="button" onclick="navigateTo('calculator')" data-dept="calculator" class="dept-mob-btn flex items-center justify-center bg-champagne-500 text-carbon-950 text-[10px] font-extrabold">
+            Расчёт
+        </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- ВЫДВИЖНАЯ ПАНЕЛЬ «РАСЧЁТ ЦЕНЫ» (DRAWER)                             -->
+    <!-- =================================================================== -->
+    <div id="price-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleDrawer(false)" class="absolute inset-0 bg-carbon-950/85 backdrop-blur-xs"></div>
+
+        <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-carbon-900 border-l hairline flex flex-col shadow-2xl">
+            <div class="p-6 border-b hairline flex items-center justify-between gap-4">
+                <div>
+                    <div class="font-mono text-[10px] tracking-widest text-champagne-400 uppercase">СПЕЦИФИКАЦИЯ • NK.STUDIO</div>
+                    <h3 class="font-display text-base sm:text-lg font-bold text-slateui-50 mt-0.5">Расчёт цены</h3>
+                </div>
+                <button type="button" onclick="toggleDrawer(false)" class="w-8 h-8 rounded bg-carbon-800 border hairline font-mono text-xs text-slateui-400 hover:text-slateui-50">
+                    ✕
+                </button>
+            </div>
+
+            <div class="flex-grow overflow-y-auto p-6 space-y-5 bg-carbon-850">
+                <!-- Переключатель класса авто в шторке -->
+                <div class="bg-carbon-800 border hairline rounded-lg p-3.5 space-y-2">
+                    <div class="font-mono text-[10px] text-slateui-400 uppercase">КЛАСС АВТОМОБИЛЯ:</div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button type="button" onclick="setCarClass(1.0)" data-dcls="1" class="dcls-btn py-2 px-2 rounded border border-champagne-500 bg-carbon-750 font-mono text-[11px] font-bold text-slateui-50 tabular-nums transition-colors">
+                            Седан ×1.0
+                        </button>
+                        <button type="button" onclick="setCarClass(1.2)" data-dcls="1.2" class="dcls-btn py-2 px-2 rounded border hairline bg-carbon-900 font-mono text-[11px] font-bold text-slateui-400 tabular-nums transition-colors">
+                            SUV ×1.2
+                        </button>
+                        <button type="button" onclick="setCarClass(1.4)" data-dcls="1.4" class="dcls-btn py-2 px-2 rounded border hairline bg-carbon-900 font-mono text-[11px] font-bold text-slateui-400 tabular-nums transition-colors">
+                            4×4 ×1.4
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Список выбранных позиций из всех отделов -->
+                <div id="drawer-items-list" class="space-y-2.5">
+                    <!-- Заполняется из JS -->
+                </div>
+
+                <!-- Параметры автомобиля, телефона линии связи и даты -->
+                <div id="drawer-meta-fields" class="space-y-3 pt-3 border-t hairline">
+                    <div>
+                        <div class="font-mono text-[10px] text-slateui-400 uppercase mb-1.5">
+                            ЛИНИЯ СВЯЗИ В MAX:
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" onclick="setContactPhone('+7 (995) 227-81-87')" data-phone="+7 (995) 227-81-87" class="dphone-btn py-2 px-2 rounded border border-champagne-500 bg-carbon-750 font-mono text-[10px] font-bold text-slateui-50 tabular-nums transition-colors">
+                                +7 (995) 227-81-87
+                            </button>
+                            <button type="button" onclick="setContactPhone('+7 (993) 307-29-33')" data-phone="+7 (993) 307-29-33" class="dphone-btn py-2 px-2 rounded border hairline bg-carbon-900 font-mono text-[10px] font-bold text-slateui-400 tabular-nums transition-colors">
+                                +7 (993) 307-29-33
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="drawer-car-input" class="block font-mono text-[10px] text-slateui-400 uppercase mb-1">
+                            МАРКА И МОДЕЛЬ АВТОМОБИЛЯ
+                        </label>
+                        <input
+                            type="text"
+                            id="drawer-car-input"
+                            oninput="updateCarModel(this.value)"
+                            placeholder="Например: BMW X5 G05"
+                            class="w-full bg-carbon-900 border hairline focus:border-champagne-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slateui-50 placeholder-slateui-500 outline-none"
+                        >
+                    </div>
+                    <div>
+                        <label for="drawer-date-input" class="block font-mono text-[10px] text-slateui-400 uppercase mb-1">
+                            ЖЕЛАЕМАЯ ДАТА ЗАПИСИ
+                        </label>
+                        <input
+                            type="text"
+                            id="drawer-date-input"
+                            oninput="updatePreferredDate(this.value)"
+                            placeholder="Например: На ближайшие выходные"
+                            class="w-full bg-carbon-900 border hairline focus:border-champagne-500 rounded-lg px-3.5 py-2.5 text-xs sm:text-sm text-slateui-50 placeholder-slateui-500 outline-none"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <div id="drawer-footer" class="p-6 bg-carbon-900 border-t hairline space-y-3.5">
+                <div class="flex items-baseline justify-between">
+                    <span class="font-mono text-xs text-slateui-400 uppercase">ИТОГОВАЯ ЦЕНА:</span>
+                    <span id="drawer-total" class="font-mono text-2xl font-bold text-champagne-400 tabular-nums">0 ₽</span>
+                </div>
+
+                <button type="button" onclick="sendOrderToMax()" class="w-full py-3.5 px-4 bg-champagne-500 hover:bg-champagne-400 text-carbon-950 font-extrabold text-xs sm:text-sm rounded-lg transition-colors text-center">
+                    Скопировать заявку и открыть MAX
+                </button>
+
+                <div class="grid grid-cols-2 gap-2 font-mono text-[10px]">
+                    <button type="button" onclick="copyTextWithFeedback('+7 (995) 227-81-87', 'Номер Линии 1 скопирован')" class="py-2 px-2 bg-carbon-800 hover:bg-carbon-750 border hairline text-slateui-400 hover:text-slateui-50 rounded transition-colors tabular-nums">
+                        +7 (995) 227-81-87
+                    </button>
+                    <button type="button" onclick="copyTextWithFeedback('+7 (993) 307-29-33', 'Номер Линии 2 скопирован')" class="py-2 px-2 bg-carbon-800 hover:bg-carbon-750 border hairline text-slateui-400 hover:text-slateui-50 rounded transition-colors tabular-nums">
+                        +7 (993) 307-29-33
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ДИАЛОГ СВЯЗИ В MAX                                                  -->
+    <!-- =================================================================== -->
+    <div id="max-dialog" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeMaxDialog()" class="absolute inset-0 bg-carbon-950/85 backdrop-blur-xs"></div>
+
+        <div class="relative w-full max-w-md bg-carbon-800 border hairline-gold rounded-xl p-6 space-y-5 shadow-2xl">
+            <div class="flex items-start justify-between gap-4 border-b hairline pb-4">
+                <div>
+                    <div class="font-mono text-[10px] tracking-widest text-champagne-400 uppercase">МЕССЕНДЖЕР MAX • NK.STUDIO</div>
+                    <h3 class="font-display text-base sm:text-lg font-bold text-slateui-50 mt-1">Прямая связь с мастером</h3>
+                </div>
+                <button type="button" onclick="closeMaxDialog()" class="w-8 h-8 rounded bg-carbon-900 border hairline font-mono text-xs text-slateui-400 hover:text-slateui-50">
+                    ✕
+                </button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slateui-400 leading-relaxed">
+                Скопируйте любой из двух прямых номеров студии в Краснодаре (ул. Кропоткина, 50) для диалога в MAX или перейдите в наш официальный канал.
+            </p>
+
+            <div class="space-y-2.5">
+                <div class="flex items-center justify-between bg-carbon-900 border hairline rounded-lg px-4 py-3">
+                    <div>
+                        <div class="font-mono text-[10px] text-champagne-400 uppercase">ЛИНИЯ 1 • MAX</div>
+                        <div class="font-mono text-sm font-bold text-slateui-50 tabular-nums mt-0.5">+7 (995) 227-81-87</div>
+                    </div>
+                    <button type="button" onclick="copyTextWithFeedback('+7 (995) 227-81-87', 'Номер Линии 1 скопирован')" class="px-3 py-1.5 bg-carbon-800 hover:bg-champagne-500 text-slateui-200 hover:text-carbon-950 border hairline font-mono text-[11px] font-bold rounded transition-colors">
+                        Копировать
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between bg-carbon-900 border hairline rounded-lg px-4 py-3">
+                    <div>
+                        <div class="font-mono text-[10px] text-champagne-400 uppercase">ЛИНИЯ 2 • MAX</div>
+                        <div class="font-mono text-sm font-bold text-slateui-50 tabular-nums mt-0.5">+7 (993) 307-29-33</div>
+                    </div>
+                    <button type="button" onclick="copyTextWithFeedback('+7 (993) 307-29-33', 'Номер Линии 2 скопирован')" class="px-3 py-1.5 bg-carbon-800 hover:bg-champagne-500 text-slateui-200 hover:text-carbon-950 border hairline font-mono text-[11px] font-bold rounded transition-colors">
+                        Копировать
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <a href="https://max.ru/channel_NKstuduo" target="_blank" rel="noopener" class="flex-1 py-3 px-4 bg-champagne-500 hover:bg-champagne-400 text-carbon-950 font-extrabold text-xs rounded-lg text-center transition-colors">
+                    Открыть max.ru/channel_NKstuduo
+                </a>
+                <button type="button" onclick="closeMaxDialog(); navigateTo('calculator');" class="py-3 px-4 bg-carbon-900 hover:bg-carbon-750 text-slateui-50 border hairline font-bold text-xs rounded-lg text-center transition-colors">
+                    Калькулятор
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ                                             -->
+    <!-- =================================================================== -->
+    <div id="toast-box" class="fixed top-20 right-4 left-4 sm:left-auto sm:w-96 z-50 pointer-events-none opacity-0 translate-y-[-8px] transition-all duration-200">
+        <div class="bg-carbon-800 border-l-2 border-champagne-500 border-y border-r hairline rounded-lg px-4 py-3.5 shadow-2xl">
+            <div id="toast-title" class="font-mono text-[11px] font-bold uppercase tracking-wider text-champagne-400">УВЕДОМЛЕНИЕ</div>
+            <div id="toast-msg" class="text-xs text-slateui-200 mt-1 leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- JAVASCRIPT АРХИТЕКТУРА ПО ОТДЕЛАМ                                   -->
+    <!-- =================================================================== -->
+    <script>
+        // Единая база услуг студии NK.STUDIO по 3 профильным отделам
+        const SERVICES_CATALOG = [
+            // ОТДЕЛ 1: ЗАЩИТА PPF (5 позиций)
+            {
+                id: 'ppf_front',
+                dept: 'ppf',
+                deptName: 'Защита PPF',
+                code: 'PPF-01',
+                name: 'Пакет «Зона риска Front» (полиуретан 200 мкм)',
+                spec: 'Бампер, капот целиком, крылья, фары, стойки, зеркала, под ручками',
+                duration: '1–2 дня',
+                basePrice: 65000,
+                scalable: true,
+                isPrimaryPackage: true
+            },
+            {
+                id: 'ppf_full',
+                dept: 'ppf',
+                deptName: 'Защита PPF',
+                code: 'PPF-02',
+                name: 'Полная оклейка кузова глянцевым полиуретаном (Full Body)',
+                spec: '100% ЛКП • Подворот краёв без касания ножом лака • Гарантия до 10 лет',
+                duration: '3–4 дня',
+                basePrice: 185000,
+                scalable: true,
+                isPrimaryPackage: true
+            },
+            {
+                id: 'ppf_stealth',
+                dept: 'ppf',
+                deptName: 'Защита PPF',
+                code: 'PPF-03',
+                name: 'Полная оклейка матовым сатином (Matte Satin Stealth PPF)',
+                spec: 'Преобразование глянца в заводской мат + бронезащита 200 мкм',
+                duration: '3–4 дня',
+                basePrice: 205000,
+                scalable: true,
+                isPrimaryPackage: true
+            },
+            {
+                id: 'ppf_windshield',
+                dept: 'ppf',
+                deptName: 'Защита PPF',
+                code: 'PPF-04',
+                name: 'Бронирование лобового стекла защитной плёнкой',
+                spec: 'Оптически прозрачная защита от сколов и трещин на трассе',
+                duration: '3 часа',
+                basePrice: 22000,
+                scalable: false,
+                isPrimaryPackage: false
+            },
+            {
+                id: 'ppf_optics',
+                dept: 'ppf',
+                deptName: 'Защита PPF',
+                code: 'PPF-05',
+                name: 'Шлифовка, полировка и бронирование передней оптики (2 фары)',
+                spec: 'Восстановление прозрачности + полиуретан 200 мкм',
+                duration: '3 часа',
+                basePrice: 9000,
+                scalable: false,
+                isPrimaryPackage: false
+            },
+
+            // ОТДЕЛ 2: ПОЛИРОВКА, КЕРАМИКА И ХИМЧИСТКА (5 позиций)
+            {
+                id: 'det_light_polish',
+                dept: 'detailing',
+                deptName: 'Полировка и керамика',
+                code: 'DET-01',
+                name: 'Лёгкая освежающая полировка кузова (2 этапа)',
+                spec: 'Удаление мелкой паутинки и придание глубокого блеска ЛКП',
+                duration: '1 день',
+                basePrice: 15000,
+                scalable: true,
+                isPrimaryPackage: false
+            },
+            {
+                id: 'det_restore_polish',
+                dept: 'detailing',
+                deptName: 'Полировка и керамика',
+                code: 'DET-02',
+                name: 'Восстановительная полировка в 3 этапа с контролем толщиномером',
+                spec: 'Устранение до 95% царапин, голограмм и матовости лака',
+                duration: '1.5–2 дня',
+                basePrice: 24000,
+                scalable: true,
+                isPrimaryPackage: true
+            },
+            {
+                id: 'det_ceramic_9h',
+                dept: 'detailing',
+                deptName: 'Полировка и керамика',
+                code: 'DET-03',
+                name: 'Керамическое покрытие 9H (2 слоя + гидрофобный Top-Coat)',
+                spec: 'Твёрдость 9H • Защита от УФ и реагентов до 24 месяцев',
+                duration: '1.5–2 дня',
+                basePrice: 32000,
+                scalable: true,
+                isPrimaryPackage: true
+            },
+            {
+                id: 'det_interior_clean',
+                dept: 'detailing',
+                deptName: 'Полировка и керамика',
+                code: 'DET-04',
+                name: 'Детейлинг-химчистка салона с разбором и озонацией',
+                spec: 'Глубокая очистка кожи, алькантары, потолка и дезинфекция климата',
+                duration: '1–1.5 дня',
+                basePrice: 16000,
+                scalable: true,
+                isPrimaryPackage: false
+            },
+            {
+                id: 'det_antirain',
+                dept: 'detailing',
+                deptName: 'Полировка и керамика',
+                code: 'DET-05',
+                name: 'Антидождь на все стёкла полусферы',
+                spec: 'Гидрофобное покрытие лобового, передних боковых и зеркал',
+                duration: '1.5 часа',
+                basePrice: 6500,
+                scalable: false,
+                isPrimaryPackage: false
+            },
+
+            // ОТДЕЛ 3: ШУМОИЗОЛЯЦИЯ И PDR (4 позиции)
+            {
+                id: 'aco_full_4layer',
+                dept: 'acoustic',
+                deptName: 'Шумоизоляция и PDR',
+                code: 'ACO-01',
+                name: 'Полная шумоизоляция салона Premium (4 слоя + фотоотчёт)',
+                spec: 'Пол, двери, крыша, багажник и колёсные арки • Снижение шума до -52%',
+                duration: '2 дня',
+                basePrice: 58000,
+                scalable: true,
+                isPrimaryPackage: true
+            },
+            {
+                id: 'aco_doors_arches',
+                dept: 'acoustic',
+                deptName: 'Шумоизоляция и PDR',
+                code: 'ACO-02',
+                name: 'Шумоизоляция 4 дверей и внешних колёсных арок',
+                spec: 'Вибродемпфер + звукоизолятор • Улучшение акустики и снижение гула шин',
+                duration: '1 день',
+                basePrice: 26000,
+                scalable: true,
+                isPrimaryPackage: false
+            },
+            {
+                id: 'aco_pdr_dent',
+                dept: 'acoustic',
+                deptName: 'Шумоизоляция и PDR',
+                code: 'PDR-01',
+                name: 'Удаление вмятин без покраски PDR (от 1 элемента)',
+                spec: 'Сохранение заводского ЛКП без шпаклёвки и перекраса детали',
+                duration: '1–3 часа',
+                basePrice: 4000,
+                scalable: false,
+                isPrimaryPackage: false
+            },
+            {
+                id: 'aco_chip_touchup',
+                dept: 'acoustic',
+                deptName: 'Шумоизоляция и PDR',
+                code: 'PDR-02',
+                name: 'Локальная коррекция сколов и глубоких царапин по коду краски',
+                spec: 'Подбор оттенка, многослойное заполнение и полировка в плоскость',
+                duration: '2–4 часа',
+                basePrice: 4500,
+                scalable: false,
+                isPrimaryPackage: false
+            }
+        ];
+
+        // Дополнительный модуль для калькулятора (глянцевые стойки и экраны)
+        const EXTRA_PILLARS_MODULE = {
+            id: 'mod_gloss_pillars',
+            dept: 'ppf',
+            deptName: 'Защита PPF',
+            code: 'PPF-06',
+            name: 'Защита глянцевых центральных стоек и экранов салона',
+            spec: 'Антигравийная плёнка на «рояльный лак» стоек и дисплеи мультимедиа',
+            duration: '2 часа',
+            basePrice: 7500,
+            scalable: false
+        };
+
+        // Конфигурации интерактивного чертежа в отделе PPF
+        const PPF_ZONES_DATA = {
+            front: {
+                serviceId: 'ppf_front',
+                code: 'SCHEME: PPF-FRONT-200',
+                badge: 'TPU 200 МКМ • ГИДРОФОБНЫЙ TOP-COAT',
+                duration: 'Срок: 1–2 дня',
+                title: 'Пакет «Зона риска Front»',
+                desc: 'Защита наиболее нагруженных передних элементов кузова от гравия, сколов и дорожного пескоструя. Самозаживление мелких царапин при нагреве.',
+                bullets: [
+                    'Передний бампер и глянцевые вставки решётки радиатора',
+                    'Капот целиком с технологическим подворотом краёв внутрь',
+                    'Передние левое и правое крылья',
+                    'Передняя LED/лазерная оптика и противотуманные фары',
+                    'Стойки лобового стекла, полоса на крышу, корпуса зеркал и зоны под ручками'
+                ]
+            },
+            full: {
+                serviceId: 'ppf_full',
+                code: 'SCHEME: PPF-FULL-GLOSS',
+                badge: 'TPU 190–215 МКМ • ГАРАНТИЯ ДО 10 ЛЕТ',
+                duration: 'Срок: 3–4 дня',
+                title: 'Пакет «Полный кузов Глянец»',
+                desc: 'Антигравийная защита 100% лакокрасочного покрытия едиными листами без стыков с полным подворотом краёв без касания ножом лака.',
+                bullets: [
+                    'Все окрашенные детали: капот, бамперы, крылья, двери, крыша и багажник',
+                    'Подворот плёнки внутрь панелей по дилерским технологическим картам',
+                    'Бронирование передней и задней оптики, а также глянцевых стоек',
+                    'Защита внутренних порогов и погрузочной зоны заднего бампера'
+                ]
+            },
+            stealth: {
+                serviceId: 'ppf_stealth',
+                code: 'SCHEME: PPF-MATTE-STEALTH',
+                badge: 'MATTE SATIN TPU 200 МКМ • ГАРАНТИЯ 10 ЛЕТ',
+                duration: 'Срок: 3–4 дня',
+                title: 'Пакет «Матовый сатин Stealth»',
+                desc: 'Трансформация заводского глянца в благородный шелковистый сатин с одновременной бронезащитой кузова от сколов, веток и реагентов.',
+                bullets: [
+                    'Полная оклейка кузова матовым сатиновым полиуретаном LLumar / SunTek',
+                    'Деликатный арматурный разбор ручек, молдингов и шильдиков',
+                    'Ровный заводской сатиновый отблеск без шагрени',
+                    'Обработка специальным гидрофобным составом для матовых плёнок'
+                ]
+            },
+            windshield: {
+                serviceId: 'ppf_windshield',
+                code: 'SCHEME: PPF-WINDSHIELD',
+                badge: 'OPTICAL CLEAR TPU • БЕЗ ИСКАЖЕНИЙ',
+                duration: 'Срок: 3 часа',
+                title: 'Бронирование лобового стекла',
+                desc: 'Оптически прозрачная бронеплёнка защищает дорогое оригинальное лобовое стекло с обогревом и камерами ассистентов от сколов и трещин.',
+                bullets: [
+                    'Полное покрытие наружной поверхности лобового стекла',
+                    'Совместимость с датчиками дождя, проекцией на стекло и обогревом',
+                    'Защита от пескоструя дворниками и ударов камней на трассе'
+                ]
+            }
+        };
+
+        // 6 реальных кейсов по отделам для страницы #cases
+        const STUDIO_CASES = [
+            {
+                id: 'case_zeekr',
+                dept: 'ppf',
+                deptLabel: 'Защита PPF',
+                car: 'Zeekr 001 • Премиум лифтбек',
+                title: 'Полная оклейка в матовый сатин Stealth + защита дисплеев',
+                scope: 'Матовый полиуретан 200 мкм на весь кузов с подворотом краёв, бронирование фронтальной LED-оптики, панорамы и матовая защита экранов салона.',
+                material: 'LLumar Matte PPF 200 мкм',
+                days: '4 дня',
+                baseBudget: 212500,
+                presetIds: ['ppf_stealth', 'mod_gloss_pillars'],
+                presetClass: 1.4,
+                img: 'https://images.unsplash.com/photo-1786245132953-a46bcd38a657?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            },
+            {
+                id: 'case_bmwx5',
+                dept: 'ppf',
+                deptLabel: 'Защита PPF',
+                car: 'BMW X5 G05 • Кроссовер SUV',
+                title: 'Пакет «Зона риска Front» + бронирование лобового стекла',
+                scope: 'Антигравийная защита капота, бампера, передних крыльев, фар, стоек, зеркал и лобового стекла перед трассовыми поездками.',
+                material: 'SunTek Ultra 200 мкм',
+                days: '2 дня',
+                baseBudget: 100000,
+                presetIds: ['ppf_front', 'ppf_windshield'],
+                presetClass: 1.2,
+                img: 'https://images.unsplash.com/photo-1761668572765-0f0d9be78797?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            },
+            {
+                id: 'case_camry',
+                dept: 'detailing',
+                deptLabel: 'Полировка и керамика',
+                car: 'Toyota Camry XV70 • Седан',
+                title: 'Восстановительная полировка в 3 этапа + керамика 9H в 2 слоя',
+                scope: 'Глубокая коррекция чёрного лака с замером толщиномером, нанесение двух слоёв керамики 9H и гидрофобного состава Антидождь.',
+                material: 'Керамика 9H + Top-Coat',
+                days: '2 дня',
+                baseBudget: 62500,
+                presetIds: ['det_restore_polish', 'det_ceramic_9h', 'det_antirain'],
+                presetClass: 1.0,
+                img: 'https://images.unsplash.com/photo-1708805282706-f44730b7e527?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            },
+            {
+                id: 'case_monjaro',
+                dept: 'acoustic',
+                deptLabel: 'Шумоизоляция и PDR',
+                car: 'Geely Monjaro • Кроссовер SUV',
+                title: 'Полная шумоизоляция салона Premium в 4 слоя с фотоотчётом',
+                scope: 'Комплексная обработка пола, дверей, крыши, багажника и колёсных арок облегчёнными вибро- и звукоизоляционными мембранами.',
+                material: '4-слойный акустический пакет',
+                days: '2 дня',
+                baseBudget: 69600,
+                presetIds: ['aco_full_4layer'],
+                presetClass: 1.2,
+                img: 'https://images.unsplash.com/photo-1760688962025-e56c8022daf8?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            },
+            {
+                id: 'case_eclass',
+                dept: 'detailing',
+                deptLabel: 'Полировка и керамика',
+                car: 'Mercedes-Benz E-Class • Седан',
+                title: 'Детейлинг-химчистка с разбором + освежающая полировка и 9H',
+                scope: 'Полная химчистка светлого кожаного салона с озонацией климата, освежающая 2-этапная полировка кузова и защита керамикой 9H.',
+                material: 'Био-составы + Керамика 9H',
+                days: '2 дня',
+                baseBudget: 63000,
+                presetIds: ['det_interior_clean', 'det_light_polish', 'det_ceramic_9h'],
+                presetClass: 1.0,
+                img: 'https://images.unsplash.com/photo-1708805282706-f44730b7e527?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            },
+            {
+                id: 'case_liauto',
+                dept: 'acoustic',
+                deptLabel: 'Шумоизоляция и PDR',
+                car: 'Li Auto L7 • Внедорожник / Премиум',
+                title: 'Шумоизоляция 4 дверей и колёсных арок + удаление 2 вмятин PDR',
+                scope: 'Беспокрасочное выправление парковочных вмятин на правой двери без перекраса и 4-слойная шумоизоляция дверей и внешних арок.',
+                material: 'Вибродемпфер 4 мм + инструмент PDR',
+                days: '1 день',
+                baseBudget: 44400,
+                presetIds: ['aco_doors_arches', 'aco_pdr_dent'],
+                presetClass: 1.4,
+                img: 'https://images.unsplash.com/photo-1761668572765-0f0d9be78797?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+            }
+        ];
+
+        // Глобальное состояние приложения
+        const state = {
+            activeDept: 'home',
+            carClass: 1.0,
+            selectedPpfZone: 'front',
+            caseFilter: 'all',
+            selectedIds: ['ppf_front'],
+            carModel: '',
+            preferredDate: '',
+            contactPhone: '+7 (995) 227-81-87'
+        };
+
+        // Восстановление сохранённого расчёта из localStorage
+        try {
+            const saved = JSON.parse(localStorage.getItem('nk_studio_dept_v2') || 'null');
+            if (saved) {
+                if ([1.0, 1.2, 1.4].includes(saved.carClass)) state.carClass = saved.carClass;
+                if (Array.isArray(saved.selectedIds)) state.selectedIds = saved.selectedIds;
+                if (typeof saved.carModel === 'string') state.carModel = saved.carModel;
+                if (typeof saved.preferredDate === 'string') state.preferredDate = saved.preferredDate;
+                if (typeof saved.contactPhone === 'string') state.contactPhone = saved.contactPhone;
+            }
+        } catch (e) {}
+
+        function saveState() {
+            try {
+                localStorage.setItem('nk_studio_dept_v2', JSON.stringify({
+                    carClass: state.carClass,
+                    selectedIds: state.selectedIds,
+                    carModel: state.carModel,
+                    preferredDate: state.preferredDate,
+                    contactPhone: state.contactPhone
+                }));
+            } catch (e) {}
+        }
+
+        function setContactPhone(phone) {
+            state.contactPhone = phone;
+            saveState();
+            document.querySelectorAll('.dphone-btn').forEach(btn => {
+                if (btn.dataset.phone === phone) {
+                    btn.className = 'dphone-btn py-2 px-2 rounded border border-champagne-500 bg-carbon-750 font-mono text-[10px] font-bold text-slateui-50 tabular-nums transition-colors';
+                } else {
+                    btn.className = 'dphone-btn py-2 px-2 rounded border hairline bg-carbon-900 font-mono text-[10px] font-bold text-slateui-400 tabular-nums transition-colors';
+                }
+            });
+        }
+
+        // 1. НАВИГАЦИЯ ПО ОТДЕЛАМ (HASH ROUTING)
+        function navigateTo(deptId, updateHash = true) {
+            const validDepts = ['home', 'ppf', 'detailing', 'acoustic', 'cases', 'calculator'];
+            if (!validDepts.includes(deptId)) deptId = 'home';
+            state.activeDept = deptId;
+
+            // Скрываем все отделы, показываем только активный
+            document.querySelectorAll('.dept-page').forEach(el => el.classList.remove('active'));
+            const activePage = document.getElementById(`page-${deptId}`);
+            if (activePage) activePage.classList.add('active');
+
+            // Подсветка кнопок в верхней шапке
+            document.querySelectorAll('.dept-nav-btn').forEach(btn => {
+                if (btn.dataset.dept === deptId) {
+                    btn.className = 'dept-nav-btn px-3.5 py-2 rounded-md text-xs font-bold bg-champagne-500 text-carbon-950 transition-all';
+                } else {
+                    btn.className = 'dept-nav-btn px-3.5 py-2 rounded-md text-xs font-bold text-slateui-400 hover:text-slateui-50 transition-all';
+                }
+            });
+
+            // Подсветка кнопок в мобильной нижней панели
+            document.querySelectorAll('.dept-mob-btn').forEach(btn => {
+                if (btn.dataset.dept === deptId) {
+                    btn.classList.remove('text-slateui-400');
+                    btn.classList.add('text-champagne-400');
+                } else if (btn.dataset.dept !== 'calculator') {
+                    btn.classList.remove('text-champagne-400');
+                    btn.classList.add('text-slateui-400');
+                }
+            });
+
+            if (updateHash) {
+                history.replaceState(null, '', `#${deptId}`);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('hashchange', () => {
+            const hashDept = window.location.hash.replace('#', '');
+            if (hashDept) navigateTo(hashDept, false);
+        });
+
+        // 2. РАСЧЁТ ЦЕНЫ ПО КЛАССУ КУЗОВА
+        function findItem(id) {
+            if (id === EXTRA_PILLARS_MODULE.id) return EXTRA_PILLARS_MODULE;
+            return SERVICES_CATALOG.find(item => item.id === id) || null;
+        }
+
+        function calcPrice(item) {
+            if (!item) return 0;
+            if (item.scalable) {
+                return Math.round((item.basePrice * state.carClass) / 100) * 100;
+            }
+            return item.basePrice;
+        }
+
+        function getClassShortLabel(mult) {
+            if (mult === 1.2) return 'Кроссовер ×1.2';
+            if (mult === 1.4) return 'Внедорожник ×1.4';
+            return 'Седан ×1.0';
+        }
+
+        function getClassFullLabel(mult) {
+            if (mult === 1.2) return 'Кроссовер / SUV (×1.2)';
+            if (mult === 1.4) return 'Внедорожник / Минивэн (×1.4)';
+            return 'Седан / Купе (×1.0)';
+        }
+
+        function setCarClass(mult) {
+            state.carClass = mult;
+            saveState();
+
+            // Кнопки в шапке и мобильной полосе
+            document.querySelectorAll('.cls-pill').forEach(btn => {
+                const v = parseFloat(btn.dataset.cls);
+                const isMob = btn.classList.contains('py-1');
+                if (v === mult) {
+                    btn.className = isMob
+                        ? 'cls-pill py-1 px-1.5 rounded font-mono text-[10px] font-semibold bg-carbon-700 text-champagne-400 border hairline-gold tabular-nums text-center'
+                        : 'cls-pill px-2.5 py-1.5 rounded font-mono text-[11px] font-semibold bg-carbon-700 text-champagne-400 border hairline-gold tabular-nums transition-all';
+                } else {
+                    btn.className = isMob
+                        ? 'cls-pill py-1 px-1.5 rounded font-mono text-[10px] font-semibold text-slateui-400 tabular-nums text-center'
+                        : 'cls-pill px-2.5 py-1.5 rounded font-mono text-[11px] font-semibold text-slateui-400 hover:text-slateui-50 tabular-nums transition-all';
+                }
+            });
+
+            // Кнопки в Шаге 1 калькулятора
+            document.querySelectorAll('.cstep-btn').forEach(btn => {
+                const v = parseFloat(btn.dataset.cstep);
+                const badge = btn.querySelector('span:last-child');
+                if (v === mult) {
+                    btn.className = 'cstep-btn p-4 rounded-lg border border-champagne-500 bg-carbon-750 text-left space-y-1 transition-all';
+                    if (badge) badge.className = 'font-mono text-xs font-bold text-champagne-400 tabular-nums';
+                } else {
+                    btn.className = 'cstep-btn p-4 rounded-lg border hairline bg-carbon-900 hover:border-champagne-500/50 text-left space-y-1 transition-all';
+                    if (badge) badge.className = 'font-mono text-xs font-bold text-slateui-400 tabular-nums';
+                }
+            });
+
+            // Кнопки в шторке Расчёт цены
+            document.querySelectorAll('.dcls-btn').forEach(btn => {
+                const v = parseFloat(btn.dataset.dcls);
+                if (v === mult) {
+                    btn.className = 'dcls-btn py-2 px-2 rounded border border-champagne-500 bg-carbon-750 font-mono text-[11px] font-bold text-slateui-50 tabular-nums transition-colors';
+                } else {
+                    btn.className = 'dcls-btn py-2 px-2 rounded border hairline bg-carbon-900 font-mono text-[11px] font-bold text-slateui-400 tabular-nums transition-colors';
+                }
+            });
+
+            // Обновляем подписи класса во всех отделах
+            const shortLbl = getClassShortLabel(mult);
+            const homeLbl = document.getElementById('home-class-label');
+            const ppfLbl = document.getElementById('ppf-active-class');
+            const detLbl = document.getElementById('det-active-class');
+            const acoLbl = document.getElementById('aco-active-class');
+            const calcMult = document.getElementById('calc-step1-mult');
+            const calcSumCls = document.getElementById('calc-summary-class');
+
+            if (homeLbl) homeLbl.textContent = shortLbl;
+            if (ppfLbl) ppfLbl.textContent = shortLbl;
+            if (detLbl) detLbl.textContent = shortLbl;
+            if (acoLbl) acoLbl.textContent = shortLbl;
+            if (calcMult) calcMult.textContent = `КОЭФФИЦИЕНТ ×${mult.toFixed(1)}`;
+            if (calcSumCls) calcSumCls.textContent = shortLbl;
+
+            renderAllDepartments();
+        }
+
+        function toggleServiceSelection(id) {
+            const idx = state.selectedIds.indexOf(id);
+            const item = findItem(id);
+            if (idx === -1) {
+                state.selectedIds.push(id);
+                if (item) {
+                    showToast('Добавлено в расчёт цены', `${item.name} — ${formatMoney(calcPrice(item))} ₽`);
+                }
+            } else {
+                state.selectedIds.splice(idx, 1);
+            }
+            saveState();
+            renderAllDepartments();
+        }
+
+        // 3. ИНТЕРАКТИВНЫЙ ЧЕРТЁЖ В ОТДЕЛЕ PPF (#ppf)
+        function selectPpfZone(zoneKey) {
+            if (!PPF_ZONES_DATA[zoneKey]) return;
+            state.selectedPpfZone = zoneKey;
+            const zone = PPF_ZONES_DATA[zoneKey];
+            const serviceObj = findItem(zone.serviceId);
+
+            // Подсветка 4 кнопок конфигураций
+            ['front', 'full', 'stealth', 'windshield'].forEach(k => {
+                const btn = document.getElementById(`ppf-zone-btn-${k}`);
+                const priceTag = document.getElementById(`ppf-btn-price-${k}`);
+                const srv = findItem(PPF_ZONES_DATA[k].serviceId);
+                if (priceTag && srv) {
+                    priceTag.textContent = `${formatMoney(calcPrice(srv))} ₽`;
+                }
+
+                if (btn) {
+                    if (k === zoneKey) {
+                        btn.className = 'ppf-zone-btn text-left p-4 rounded-xl border border-champagne-500 bg-carbon-750 transition-all';
+                        if (priceTag) priceTag.className = 'font-mono text-xs text-champagne-400 tabular-nums mt-1.5';
+                    } else {
+                        btn.className = 'ppf-zone-btn text-left p-4 rounded-xl border hairline bg-carbon-800 hover:bg-carbon-750 transition-all';
+                        if (priceTag) priceTag.className = 'font-mono text-xs text-slateui-400 tabular-nums mt-1.5';
+                    }
+                }
+            });
+
+            // Подсветка слоёв SVG-чертежа
+            const frontSvg = document.getElementById('ppf-svg-front');
+            const fullSvg = document.getElementById('ppf-svg-full');
+            const stealthSvg = document.getElementById('ppf-svg-stealth');
+            const windSvg = document.getElementById('ppf-windshield-shape');
+
+            if (frontSvg) frontSvg.classList.toggle('hidden', zoneKey !== 'front');
+            if (fullSvg) fullSvg.classList.toggle('hidden', zoneKey !== 'full');
+            if (stealthSvg) stealthSvg.classList.toggle('hidden', zoneKey !== 'stealth');
+            if (windSvg) {
+                if (zoneKey === 'windshield') {
+                    windSvg.setAttribute('fill', '#C8A464');
+                    windSvg.setAttribute('fill-opacity', '0.45');
+                    windSvg.setAttribute('stroke', '#E8D0A1');
+                    windSvg.setAttribute('stroke-width', '2.2');
+                } else {
+                    windSvg.setAttribute('fill', '#0B0D12');
+                    windSvg.setAttribute('fill-opacity', '1');
+                    windSvg.setAttribute('stroke', '#6B7280');
+                    windSvg.setAttribute('stroke-width', '1.25');
+                }
+            }
+
+            // Обновление спецификации справа от чертежа
+            document.getElementById('ppf-blueprint-code').textContent = zone.code;
+            document.getElementById('ppf-spec-badge').textContent = zone.badge;
+            document.getElementById('ppf-spec-duration').textContent = zone.duration;
+            document.getElementById('ppf-spec-title').textContent = zone.title;
+            document.getElementById('ppf-spec-desc').textContent = zone.desc;
+            document.getElementById('ppf-spec-price').textContent = `${formatMoney(calcPrice(serviceObj))} ₽`;
+
+            document.getElementById('ppf-spec-bullets').innerHTML = zone.bullets.map((b, idx) => `
+                <li class="flex items-start gap-2.5">
+                    <span class="font-mono text-champagne-500">0${idx + 1}</span>
+                    <span>${b}</span>
+                </li>
+            `).join('');
+        }
+
+        function addSelectedPpfZoneToDrawer() {
+            const zone = PPF_ZONES_DATA[state.selectedPpfZone];
+            if (!zone) return;
+            if (!state.selectedIds.includes(zone.serviceId)) {
+                state.selectedIds.push(zone.serviceId);
+                saveState();
+                renderAllDepartments();
+            }
+            const srv = findItem(zone.serviceId);
+            showToast('Пакет добавлен в расчёт цены', `${zone.title} — ${formatMoney(calcPrice(srv))} ₽`);
+        }
+
+        // 4. ОТРИСОВКА ПРАЙС-ТАБЛИЦ ОТДЕЛОВ (#ppf, #detailing, #acoustic)
+        function renderDepartmentTable(deptKey, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const items = SERVICES_CATALOG.filter(s => s.dept === deptKey);
+            container.innerHTML = items.map(item => {
+                const isSelected = state.selectedIds.includes(item.id);
+                const price = calcPrice(item);
+
+                return `
+                    <div class="bg-carbon-800 border ${isSelected ? 'border-champagne-500' : 'hairline'} hover:border-champagne-500/60 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-all">
+                        <div class="space-y-1 max-w-3xl">
+                            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                                <span class="text-champagne-500 font-bold">${item.code}</span>
+                                <span class="text-slateui-500">•</span>
+                                <span class="text-slateui-400 tabular-nums">Срок: ${item.duration}</span>
+                                <span class="text-slateui-500">•</span>
+                                <span class="text-slateui-400">${item.scalable ? getClassShortLabel(state.carClass) : 'Фиксированный тариф'}</span>
+                            </div>
+                            <h3 class="font-display text-sm sm:text-base font-bold text-slateui-50">
+                                ${item.name}
+                            </h3>
+                            <p class="text-xs text-slateui-400 leading-relaxed">
+                                ${item.spec}
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between lg:justify-end gap-5 pt-3 lg:pt-0 border-t lg:border-t-0 hairline shrink-0">
+                            <div class="font-mono text-lg sm:text-xl font-bold text-slateui-50 tabular-nums">
+                                ${formatMoney(price)} ₽
+                            </div>
+                            <button
+                                type="button"
+                                onclick="toggleServiceSelection('${item.id}')"
+                                class="px-4 py-2.5 rounded-lg text-xs font-extrabold transition-colors shrink-0 ${isSelected
+                                    ? 'bg-champagne-500 text-carbon-950'
+                                    : 'bg-carbon-750 hover:bg-champagne-500 text-slateui-50 hover:text-carbon-950 border hairline-gold'
+                                }"
+                            >
+                                ${isSelected ? 'В расчёте ✓' : '+ В расчёт'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 5. ОТРИСОВКА КЕЙСОВ ПО ОТДЕЛАМ (#cases)
+        function filterCases(cat) {
+            state.caseFilter = cat;
+            document.querySelectorAll('.case-filter-btn').forEach(btn => {
+                if (btn.dataset.cfilter === cat) {
+                    btn.className = 'case-filter-btn shrink-0 px-4 py-2 rounded-lg text-xs font-bold bg-champagne-500 text-carbon-950 transition-colors';
+                } else {
+                    btn.className = 'case-filter-btn shrink-0 px-4 py-2 rounded-lg text-xs font-bold bg-carbon-800 border hairline text-slateui-200 hover:border-champagne-500/50 transition-colors';
+                }
+            });
+            renderCasesGrid();
+        }
+
+        function renderCasesGrid() {
+            const grid = document.getElementById('cases-grid-container');
+            if (!grid) return;
+
+            const filtered = STUDIO_CASES.filter(c => state.caseFilter === 'all' || c.dept === state.caseFilter);
+            grid.innerHTML = filtered.map(c => `
+                <article class="bg-carbon-800 border hairline rounded-xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div class="relative aspect-[16/10] bg-carbon-900 img-fallback-bg overflow-hidden">
+                            <img
+                                src="${c.img}"
+                                alt="${c.car} — ${c.title}"
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none'"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-carbon-800 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 font-mono text-[10px] font-bold bg-carbon-950/90 border hairline text-champagne-400 px-2.5 py-1 rounded uppercase">
+                                ${c.deptLabel}
+                            </span>
+                        </div>
+
+                        <div class="p-5 sm:p-6 space-y-3">
+                            <div class="flex items-center justify-between font-mono text-[11px] text-slateui-400">
+                                <span>${c.car}</span>
+                                <span class="tabular-nums">Срок: ${c.days}</span>
+                            </div>
+                            <h2 class="font-display text-sm sm:text-base font-bold text-slateui-50 leading-snug">
+                                ${c.title}
+                            </h2>
+                            <p class="text-xs text-slateui-400 leading-relaxed">
+                                ${c.scope}
+                            </p>
+                            <div class="font-mono text-[11px] text-champagne-400/90 pt-1">
+                                Материал: ${c.material}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 sm:px-6 py-4 bg-carbon-850 border-t hairline flex items-center justify-between gap-3">
+                        <div>
+                            <div class="font-mono text-[10px] text-slateui-400 uppercase">БЮДЖЕТ ПРОЕКТА</div>
+                            <div class="font-mono text-base sm:text-lg font-bold text-slateui-50 tabular-nums mt-0.5">${formatMoney(c.baseBudget)} ₽</div>
+                        </div>
+
+                        <button type="button" onclick="applyCasePreset('${c.id}')" class="px-3.5 py-2.5 bg-carbon-750 hover:bg-champagne-500 text-slateui-50 hover:text-carbon-950 border hairline-gold text-xs font-bold rounded-lg transition-colors">
+                            Повторить конфигурацию
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function applyCasePreset(caseId) {
+            const found = STUDIO_CASES.find(c => c.id === caseId);
+            if (!found) return;
+            state.selectedIds = [...found.presetIds];
+            setCarClass(found.presetClass);
+            toggleDrawer(true);
+            showToast('Конфигурация проекта загружена', `${found.car} — пакет добавлен в расчёт цены`);
+        }
+
+        // 6. ОТРИСОВКА КАЛЬКУЛЯТОРА (#calculator)
+        function renderCalculatorPage() {
+            const baseBox = document.getElementById('calc-base-packages');
+            const modBox = document.getElementById('calc-modules-list');
+            if (!baseBox || !modBox) return;
+
+            const primaryPackages = SERVICES_CATALOG.filter(s => s.isPrimaryPackage);
+            baseBox.innerHTML = primaryPackages.map(pkg => {
+                const isSelected = state.selectedIds.includes(pkg.id);
+                const price = calcPrice(pkg);
+
+                return `
+                    <button
+                        type="button"
+                        onclick="selectCalculatorPrimary('${pkg.id}')"
+                        class="text-left p-4 rounded-lg border transition-all flex flex-col justify-between space-y-3 ${isSelected
+                            ? 'border-champagne-500 bg-carbon-750'
+                            : 'hairline bg-carbon-900 hover:border-champagne-500/50'
+                        }"
+                    >
+                        <div class="space-y-1">
+                            <div class="flex items-center justify-between font-mono text-[10px] text-champagne-400">
+                                <span>${pkg.deptName.toUpperCase()}</span>
+                                <span class="tabular-nums">${pkg.duration}</span>
+                            </div>
+                            <div class="text-xs sm:text-sm font-bold text-slateui-50 leading-snug">
+                                ${pkg.name}
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t hairline flex items-center justify-between">
+                            <span class="font-mono text-sm font-bold text-champagne-400 tabular-nums">${formatMoney(price)} ₽</span>
+                            <span class="font-mono text-[10px] uppercase ${isSelected ? 'text-champagne-400 font-bold' : 'text-slateui-500'}">
+                                ${isSelected ? 'ВЫБРАНО' : 'ВЫБРАТЬ'}
+                            </span>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            const moduleItems = [
+                findItem('ppf_windshield'),
+                findItem('det_antirain'),
+                EXTRA_PILLARS_MODULE,
+                findItem('det_interior_clean')
+            ].filter(Boolean);
+
+            modBox.innerHTML = moduleItems.map(mod => {
+                const checked = state.selectedIds.includes(mod.id);
+                const price = calcPrice(mod);
+                return `
+                    <label class="flex items-center justify-between gap-4 p-4 rounded-lg border ${checked ? 'border-champagne-500 bg-carbon-750' : 'hairline bg-carbon-900 hover:border-champagne-500/50'} cursor-pointer transition-colors">
+                        <div class="flex items-start gap-3">
+                            <input
+                                type="checkbox"
+                                ${checked ? 'checked' : ''}
+                                onchange="toggleServiceSelection('${mod.id}')"
+                                class="mt-0.5 w-4 h-4 accent-[#C8A464] rounded"
+                            >
+                            <div>
+                                <div class="text-xs sm:text-sm font-bold text-slateui-50">${mod.name}</div>
+                                <div class="text-[11px] text-slateui-400 mt-0.5">${mod.spec}</div>
+                            </div>
+                        </div>
+                        <span class="font-mono text-xs sm:text-sm font-bold text-champagne-400 tabular-nums shrink-0">
+                            +${formatMoney(price)} ₽
+                        </span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function selectCalculatorPrimary(pkgId) {
+            const primaryIds = SERVICES_CATALOG.filter(s => s.isPrimaryPackage).map(s => s.id);
+            const wasActive = state.selectedIds.includes(pkgId);
+            state.selectedIds = state.selectedIds.filter(id => !primaryIds.includes(id));
+            if (!wasActive) state.selectedIds.push(pkgId);
+            saveState();
+            renderAllDepartments();
+        }
+
+        // 7. СВОДКА В КАЛЬКУЛЯТОРЕ И ВЫДВИЖНОЙ ПАНЕЛИ «РАСЧЁТ ЦЕНЫ»
+        function getCalculationSummary() {
+            const lines = [];
+            let total = 0;
+            state.selectedIds.forEach(id => {
+                const item = findItem(id);
+                if (!item) return;
+                const price = calcPrice(item);
+                lines.push({
+                    id: item.id,
+                    code: item.code,
+                    deptName: item.deptName,
+                    name: item.name,
+                    duration: item.duration,
+                    price
+                });
+                total += price;
+            });
+            return { lines, total };
+        }
+
+        function renderSummariesAndDrawer() {
+            const { lines, total } = getCalculationSummary();
+
+            // Шапка
+            document.getElementById('hdr-count').textContent = lines.length;
+            document.getElementById('hdr-sum').textContent = `${formatMoney(total)} ₽`;
+
+            // Sticky блок в калькуляторе
+            const sumLinesEl = document.getElementById('calc-summary-lines');
+            const sumTotalEl = document.getElementById('calc-summary-total');
+            const sumCarEl = document.getElementById('calc-summary-car');
+            const sumDateEl = document.getElementById('calc-summary-date');
+
+            if (sumCarEl) sumCarEl.textContent = state.carModel.trim() || 'Не указан';
+            if (sumDateEl) sumDateEl.textContent = state.preferredDate.trim() || 'По согласованию';
+            if (sumTotalEl) sumTotalEl.textContent = `${formatMoney(total)} ₽`;
+
+            if (sumLinesEl) {
+                if (lines.length === 0) {
+                    sumLinesEl.innerHTML = `<div class="text-xs text-slateui-400 py-3">Выберите пакет услуг или дополнительные модули слева.</div>`;
+                } else {
+                    sumLinesEl.innerHTML = lines.map((l, idx) => `
+                        <div class="flex items-start justify-between gap-3 py-2 border-b hairline text-xs">
+                            <div class="text-slateui-200 leading-snug">
+                                <span class="font-mono text-champagne-500 mr-1.5">0${idx + 1}</span>
+                                <span>${l.name}</span>
+                            </div>
+                            <span class="font-mono font-bold text-slateui-50 tabular-nums shrink-0">${formatMoney(l.price)} ₽</span>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // Выдвижная панель «Расчёт цены»
+            const drawerList = document.getElementById('drawer-items-list');
+            const drawerTotal = document.getElementById('drawer-total');
+            if (drawerTotal) drawerTotal.textContent = `${formatMoney(total)} ₽`;
+
+            if (drawerList) {
+                if (lines.length === 0) {
+                    drawerList.innerHTML = `
+                        <div class="bg-carbon-800 border hairline rounded-xl p-6 text-center space-y-3">
+                            <div class="font-display text-sm font-bold text-slateui-50">Спецификация пуста</div>
+                            <p class="text-xs text-slateui-400">Добавьте услуги из любого отдела или откройте онлайн-калькулятор</p>
+                            <button type="button" onclick="toggleDrawer(false); navigateTo('calculator');" class="px-4 py-2 bg-champagne-500 text-carbon-950 text-xs font-extrabold rounded-lg">
+                                Открыть калькулятор
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    drawerList.innerHTML = lines.map(l => `
+                        <div class="bg-carbon-800 border hairline rounded-lg p-4 flex items-start justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="font-mono text-[10px] text-champagne-500">${l.deptName.toUpperCase()} • ${l.duration}</div>
+                                <div class="text-xs sm:text-sm font-bold text-slateui-50 leading-snug mt-0.5">${l.name}</div>
+                                <div class="font-mono text-xs font-bold text-champagne-400 tabular-nums mt-1.5">${formatMoney(l.price)} ₽</div>
+                            </div>
+                            <button type="button" onclick="toggleServiceSelection('${l.id}')" title="Удалить из расчёта" class="w-7 h-7 rounded bg-carbon-900 hover:bg-champagne-500 text-slateui-400 hover:text-carbon-950 border hairline font-mono text-xs flex items-center justify-center shrink-0 transition-colors">
+                                ✕
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function updateCarModel(val) {
+            state.carModel = val;
+            const i1 = document.getElementById('calc-car-input');
+            const i2 = document.getElementById('drawer-car-input');
+            if (i1 && i1.value !== val) i1.value = val;
+            if (i2 && i2.value !== val) i2.value = val;
+            saveState();
+            renderSummariesAndDrawer();
+        }
+
+        function updatePreferredDate(val) {
+            state.preferredDate = val;
+            const d1 = document.getElementById('calc-date-input');
+            const d2 = document.getElementById('drawer-date-input');
+            if (d1 && d1.value !== val) d1.value = val;
+            if (d2 && d2.value !== val) d2.value = val;
+            saveState();
+            renderSummariesAndDrawer();
+        }
+
+        function sendOrderToMax() {
+            const { lines, total } = getCalculationSummary();
+            if (lines.length === 0) {
+                showToast('Список услуг пуст', 'Добавьте хотя бы одну позицию перед отправкой в MAX');
+                return;
+            }
+
+            const carText = state.carModel.trim() || 'Не указан (уточню в диалоге)';
+            const dateText = state.preferredDate.trim() || 'По согласованию';
+
+            const messageLines = [
+                'ЗАЯВКА НА РАСЧЁТ — NK.STUDIO (КРАСНОДАР, УЛ. КРОПОТКИНА, 50)',
+                '------------------------------------------------------------',
+                `Линия связи MAX: ${state.contactPhone}`,
+                `Автомобиль: ${carText}`,
+                `Класс кузова: ${getClassFullLabel(state.carClass)}`,
+                `Желаемая дата: ${dateText}`,
+                '------------------------------------------------------------',
+                ...lines.map((l, idx) => `${idx + 1}. [${l.deptName}] ${l.name} — ${formatMoney(l.price)} ₽`),
+                '------------------------------------------------------------',
+                `ИТОГОВАЯ ЦЕНА: ${formatMoney(total)} ₽`,
+                'Канал студии: https://max.ru/channel_NKstuduo'
+            ];
+
+            copyToClipboard(messageLines.join('\n'));
+            showToast('Спецификация скопирована в буфер', `Вставьте готовый расчёт в диалог MAX (${state.contactPhone})`);
+            window.open('https://max.ru', '_blank', 'noopener');
+        }
+
+        // 8. МОДАЛЬНЫЕ ОКНА, ШТОРКА И БУФЕР ОБМЕНА
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('price-drawer');
+            if (!drawer) return;
+            drawer.classList.toggle('hidden', !open);
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        function openMaxDialog() {
+            const dlg = document.getElementById('max-dialog');
+            if (dlg) dlg.classList.remove('hidden');
+        }
+
+        function closeMaxDialog() {
+            const dlg = document.getElementById('max-dialog');
+            if (dlg) dlg.classList.add('hidden');
+        }
+
+        function formatMoney(num) {
+            return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        function copyToClipboard(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        let toastTimer = null;
+        function showToast(title, msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+
+            box.classList.remove('opacity-0', 'translate-y-[-8px]');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-[-8px]');
+            }, 3500);
+        }
+
+        function copyTextWithFeedback(text, title) {
+            copyToClipboard(text);
+            showToast(title, text);
+        }
+
+        function renderAllDepartments() {
+            // Обновление стартовых цен на карточках отделов Главной страницы
+            const minPpf = calcPrice(findItem('ppf_optics'));
+            const minDet = calcPrice(findItem('det_antirain'));
+            const minAco = calcPrice(findItem('aco_pdr_dent'));
+
+            const hpPpf = document.getElementById('home-price-ppf');
+            const hpDet = document.getElementById('home-price-detailing');
+            const hpAco = document.getElementById('home-price-acoustic');
+            if (hpPpf) hpPpf.textContent = `от ${formatMoney(minPpf)} ₽`;
+            if (hpDet) hpDet.textContent = `от ${formatMoney(minDet)} ₽`;
+            if (hpAco) hpAco.textContent = `от ${formatMoney(minAco)} ₽`;
+
+            selectPpfZone(state.selectedPpfZone);
+            renderDepartmentTable('ppf', 'ppf-table-container');
+            renderDepartmentTable('detailing', 'detailing-table-container');
+            renderDepartmentTable('acoustic', 'acoustic-table-container');
+            renderCasesGrid();
+            renderCalculatorPage();
+            renderSummariesAndDrawer();
+        }
+
+        // Инициализация приложения
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialDept = window.location.hash.replace('#', '') || 'home';
+            navigateTo(initialDept, false);
+            setCarClass(state.carClass);
+            setContactPhone(state.contactPhone);
+            updateCarModel(state.carModel);
+            updatePreferredDate(state.preferredDate);
+        });
+    </script>
+</body>
+</html>
